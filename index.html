@@ -1,1540 +1,363 @@
 <!DOCTYPE html>
-<html lang="id" class="dark scroll-smooth">
+<html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Muhammad Rifqi Nurussyahban — Photo Editor, Visual Creator & Content Editor</title>
-  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS via CDN -->
+  <title>Muhammad Rifqi Nurussyahban — Portofolio & CV</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            darkbg: '#090d16',
-            cardbg: '#0f172a',
-          },
-          animation: {
-            'float': 'float 6s ease-in-out infinite',
-            'pulse-slow': 'pulse 5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-          },
-          keyframes: {
-            float: {
-              '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-10px)' },
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #090d16;
+      color: #f8fafc;
     }
-    ::-webkit-scrollbar-track {
-      background: #090d16;
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #1e293b;
-      border-radius: 9999px;
+    .glass-card {
+      background: rgba(17, 24, 39, 0.72);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #38bdf8;
-    }
-
-    .glass-panel {
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-    }
-
-    /* Subtle Studio Grid Background */
-    .bg-studio-grid {
-      background-size: 44px 44px;
-      background-image:
-        linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
-    }
-
-    /* Scroll Reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Checkerboard backdrop for transparent / cutout preview */
-    .bg-checker {
-      background-color: #0b1220;
-      background-image:
-        linear-gradient(45deg, rgba(148, 163, 184, 0.07) 25%, transparent 25%),
-        linear-gradient(-45deg, rgba(148, 163, 184, 0.07) 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, rgba(148, 163, 184, 0.07) 75%),
-        linear-gradient(-45deg, transparent 75%, rgba(148, 163, 184, 0.07) 75%);
-      background-size: 16px 16px;
-      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
-    }
-
-    /* Print / Save CV Styling */
     @media print {
-      body {
-        background: #ffffff !important;
-        color: #0f172a !important;
-      }
-      header, #mobile-menu, #toast-container, #project-modal, .no-print, #contact-form-wrapper, footer button {
-        display: none !important;
-      }
-      section {
-        padding-top: 1.25rem !important;
-        padding-bottom: 1.25rem !important;
-        border: none !important;
-        background: #ffffff !important;
-      }
-      .reveal {
-        opacity: 1 !important;
-        transform: none !important;
+      .no-print { display: none !important; }
+      body { background: #ffffff; color: #0f172a; }
+      .glass-card {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        color: #0f172a;
+        backdrop-filter: none;
       }
     }
   </style>
 </head>
-<body class="bg-[#090d16] text-slate-100 font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200 overflow-x-hidden">
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+  <!-- Background Glow -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none no-print">
+    <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[760px] h-[420px] rounded-full bg-cyan-500/15 blur-[130px]"></div>
+    <div class="absolute top-1/2 right-0 w-[420px] h-[420px] rounded-full bg-indigo-500/15 blur-[130px]"></div>
+  </div>
 
-  <!-- Toast Notification Container -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-[110] flex flex-col gap-2.5 pointer-events-none"></div>
-
-  <!-- 1. NAVBAR -->
-  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 md:h-20">
-        <!-- Brand Logo -->
-        <a href="#home" class="flex items-center gap-3 group">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center text-white font-display font-extrabold text-base tracking-tight shadow-lg shadow-sky-500/25 group-hover:scale-105 transition-transform">
-            MRN.
-          </div>
-          <div class="hidden sm:flex flex-col">
-            <span class="font-display font-bold text-sm text-white tracking-tight group-hover:text-sky-400 transition-colors">
-              M. Rifqi Nurussyahban
-            </span>
-            <span class="text-[11px] font-mono text-sky-400 -mt-0.5">Photo Editor & Visual Creator</span>
-          </div>
-        </a>
-
-        <!-- Desktop Navigation Links -->
-        <nav class="hidden lg:flex items-center gap-1 bg-slate-900/80 px-2 py-1.5 rounded-full border border-slate-800 glass-panel">
-          <a href="#about" class="px-3.5 py-1.5 rounded-full text-sm font-medium text-slate-300 hover:text-sky-400 hover:bg-slate-800/60 transition-all">Tentang</a>
-          <a href="#projects" class="px-3.5 py-1.5 rounded-full text-sm font-medium text-slate-300 hover:text-sky-400 hover:bg-slate-800/60 transition-all">Proyek</a>
-          <a href="#skills" class="px-3.5 py-1.5 rounded-full text-sm font-medium text-slate-300 hover:text-sky-400 hover:bg-slate-800/60 transition-all">Keahlian & Tools</a>
-          <a href="#experience" class="px-3.5 py-1.5 rounded-full text-sm font-medium text-slate-300 hover:text-sky-400 hover:bg-slate-800/60 transition-all">Pengalaman</a>
-          <a href="#contact" class="px-3.5 py-1.5 rounded-full text-sm font-medium text-slate-300 hover:text-sky-400 hover:bg-slate-800/60 transition-all">Kontak</a>
-        </nav>
-
-        <!-- Action Buttons -->
-        <div class="flex items-center gap-2">
-          <button id="print-cv-btn" type="button" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 hover:border-sky-500/50 text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all">
-            <i data-lucide="printer" class="w-4 h-4 text-sky-400"></i>
-            <span class="hidden md:inline">Cetak / Simpan CV</span>
-            <span class="md:hidden">CV</span>
-          </button>
-
-          <a href="#contact" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-sky-500/20 transition-all">
-            <i data-lucide="briefcase" class="w-4 h-4"></i>
-            <span>Hubungi Saya</span>
-          </a>
-
-          <!-- Mobile Hamburger -->
-          <button id="mobile-menu-btn" aria-label="Menu Navigasi" class="lg:hidden p-2 rounded-xl bg-slate-900 text-slate-200 border border-slate-800">
-            <i data-lucide="menu" id="menu-icon-open" class="w-5 h-5"></i>
-            <i data-lucide="x" id="menu-icon-close" class="w-5 h-5 hidden"></i>
-          </button>
-        </div>
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#090d16]/85 backdrop-blur-md no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="font-display font-bold text-base sm:text-lg tracking-tight text-white">
+        MRN<span class="text-cyan-400">.</span>Portfolio
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-300">
+        <a href="#tentang" class="hover:text-cyan-400 transition">Tentang Saya</a>
+        <a href="#keahlian" class="hover:text-cyan-400 transition">Keahlian & Tools</a>
+        <a href="#pengalaman" class="hover:text-cyan-400 transition">Pengalaman</a>
+        <a href="#proyek" class="hover:text-cyan-400 transition">Proyek</a>
+        <a href="#kontak" class="hover:text-cyan-400 transition">Kontak</a>
+      </nav>
+      <div class="flex items-center gap-2.5">
+        <button onclick="window.print()" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition cursor-pointer">
+          Cetak / Simpan PDF
+        </button>
       </div>
-    </div>
-
-    <!-- Mobile Dropdown -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-[#0b1120]/95 border-b border-slate-800 glass-panel px-4 pt-2 pb-5 space-y-1.5">
-      <a href="#about" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-sky-500/10 hover:text-sky-400">Tentang</a>
-      <a href="#projects" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-sky-500/10 hover:text-sky-400">Proyek</a>
-      <a href="#skills" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-sky-500/10 hover:text-sky-400">Keahlian & Tools</a>
-      <a href="#experience" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-sky-500/10 hover:text-sky-400">Pengalaman</a>
-      <a href="#contact" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-sky-500/10 hover:text-sky-400">Kontak</a>
     </div>
   </header>
 
-  <main>
-    <!-- 2. HERO SECTION -->
-    <section id="home" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden bg-studio-grid">
-      <!-- Ambient Glow Effects -->
-      <div class="absolute top-20 -left-24 w-80 h-80 bg-sky-500/15 rounded-full blur-3xl pointer-events-none animate-pulse-slow"></div>
-      <div class="absolute bottom-10 right-0 w-96 h-96 bg-indigo-600/15 rounded-full blur-3xl pointer-events-none animate-pulse-slow"></div>
-
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-
-          <!-- Left Column: Identity, Role, Bio & Recruitment CTAs -->
-          <div class="lg:col-span-7 text-center lg:text-left space-y-6">
-            <!-- Status Badge -->
-            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-300 text-xs sm:text-sm font-medium">
-              <span class="relative flex h-2.5 w-2.5">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-              </span>
-              <span>Photo Editor di Pippline • Open to Work</span>
-            </div>
-
-            <!-- Name & Main Headline -->
-            <div class="space-y-3">
-              <p class="text-slate-400 font-mono text-xs sm:text-sm tracking-wide uppercase">
-                Portofolio Profesional &amp; CV • Full-Time Opportunity
-              </p>
-              <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight text-white leading-[1.15]">
-                Muhammad Rifqi <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-blue-400 to-indigo-400">Nurussyahban</span>
-              </h1>
-              <p class="text-base sm:text-xl font-semibold text-sky-400 font-display">
-                Photo Editor | Freelance Photographer | Graphic Designer
-              </p>
-            </div>
-
-            <!-- Bio Description -->
-            <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-              Seorang kreator visual yang berfokus pada pengolahan foto, fotografi, dan desain identitas merek. Saat ini berkarier sebagai <strong class="text-white font-semibold">Photo Editor di Pippline</strong>, dengan pengalaman lapangan sebagai fotografer lepas, perancang logo untuk UMKM, serta pengelola operasional kanal YouTube. Memiliki rekam jejak kerja berstandar tinggi dan cepat beradaptasi di industri hospitality (<strong class="text-white font-semibold">Hotel Raffles Jakarta &amp; Sushi Tei</strong>), menjadikan saya terbiasa bekerja detail, tepat waktu, dan komunikatif dalam setiap proyek kreatif.
-            </p>
-
-            <!-- Multi-Skill Badges -->
-            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-1">
-              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-900 border border-slate-800 text-slate-200 flex items-center gap-1.5">
-                <i data-lucide="camera" class="w-3.5 h-3.5 text-sky-400"></i> Photographer (Freelance)
-              </span>
-              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-900 border border-slate-800 text-slate-200 flex items-center gap-1.5">
-                <i data-lucide="pen-tool" class="w-3.5 h-3.5 text-indigo-400"></i> Graphic Design
-              </span>
-              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-900 border border-slate-800 text-slate-200 flex items-center gap-1.5">
-                <i data-lucide="sliders" class="w-3.5 h-3.5 text-sky-400"></i> Photo Editor
-              </span>
-              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-900 border border-slate-800 text-slate-200 flex items-center gap-1.5">
-                <i data-lucide="film" class="w-3.5 h-3.5 text-indigo-400"></i> Video Editor
-              </span>
-              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-900 border border-slate-800 text-slate-200 flex items-center gap-1.5">
-                <i data-lucide="headphones" class="w-3.5 h-3.5 text-emerald-400"></i> Audio Mastering
-              </span>
-              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-900 border border-slate-800 text-slate-200 flex items-center gap-1.5">
-                <i data-lucide="utensils" class="w-3.5 h-3.5 text-amber-400"></i> Cook
-              </span>
-            </div>
-
-            <!-- Recruitment CTA Buttons -->
-            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2 no-print">
-              <a href="#projects" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-sky-500/25 hover:shadow-sky-500/40 transform hover:-translate-y-0.5 transition-all flex items-center gap-2">
-                <i data-lucide="layers" class="w-4 h-4"></i>
-                <span>Lihat Studi Kasus Proyek</span>
-              </a>
-
-              <a href="https://wa.me/6289531470026?text=Halo%20Muhammad%20Rifqi%20Nurussyahban%2C%20saya%20tertarik%20dengan%20profil%20dan%20portofolio%20Anda%20untuk%20peluang%20kerja%20full-time." target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-100 border border-slate-700 hover:border-emerald-500/60 font-semibold text-sm transform hover:-translate-y-0.5 transition-all flex items-center gap-2">
-                <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
-                <span>WhatsApp</span>
-              </a>
-
-              <a href="mailto:embotkiki@gmail.com?subject=Peluang%20Kerja%20%2F%20Wawancara%20-%20Muhammad%20Rifqi%20Nurussyahban" class="px-5 py-3.5 rounded-xl bg-slate-900/60 hover:bg-slate-800/80 text-slate-300 hover:text-white border border-slate-800 font-semibold text-sm transition-all flex items-center gap-2">
-                <i data-lucide="mail" class="w-4 h-4 text-sky-400"></i>
-                <span>Email</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Right Column: Profile Photo Card with Studio Dark Backdrop -->
-          <div class="lg:col-span-5 flex justify-center">
-            <div class="relative w-full max-w-[340px] sm:max-w-[380px] animate-float">
-              <!-- Outer Ambient Backlight -->
-              <div class="absolute -inset-3 rounded-[2rem] bg-gradient-to-tr from-sky-500/35 via-indigo-500/25 to-cyan-400/35 blur-2xl pointer-events-none"></div>
-
-              <!-- Studio Frame -->
-              <div class="relative rounded-[1.75rem] p-1.5 bg-gradient-to-b from-sky-400/50 via-indigo-500/30 to-slate-800 shadow-2xl">
-                <div class="relative rounded-[1.45rem] overflow-hidden bg-gradient-to-b from-slate-800 via-slate-900 to-slate-950 aspect-[4/5] flex items-end justify-center">
-                  <!-- Subtle Studio Spotlight Behind Subject -->
-                  <div class="absolute top-8 inset-x-8 h-56 rounded-full bg-sky-400/20 blur-2xl pointer-events-none"></div>
-                  <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(56,189,248,0.16),transparent_68%)] pointer-events-none"></div>
-
-                  <!-- Profile Image -->
-                  <img
-                    id="profile-photo-img"
-                    data-asset-key="profile"
-                    src="Potret Pria Muda dengan Jaket Gelap_2.png"
-                    onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='Potret Pria Muda dengan Jaket Gelap.png';}else{this.onerror=null;this.src='https://placehold.co/600x750/0f172a/38bdf8?text=Muhammad+Rifqi+Nurussyahban';}"
-                    alt="Muhammad Rifqi Nurussyahban - Photo Editor & Visual Creator"
-                    class="relative z-10 w-full h-full object-cover object-top select-none transition-transform duration-500 hover:scale-[1.03]"
-                  />
-
-                  <!-- Bottom Vignette Gradient -->
-                  <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#090d16] via-[#090d16]/60 to-transparent z-20 pointer-events-none"></div>
-
-                  <!-- Custom Photo Upload Button -->
-                  <label for="upload-photo-input" title="Ganti Foto Profil (Tersimpan di Browser)" class="no-print absolute top-3.5 right-3.5 z-30 cursor-pointer px-3 py-1.5 rounded-xl bg-slate-950/80 hover:bg-sky-500 text-slate-200 hover:text-white border border-slate-700/80 hover:border-sky-400 text-[11px] font-medium backdrop-blur-md flex items-center gap-1.5 transition-all shadow-lg">
-                    <i data-lucide="camera" class="w-3.5 h-3.5"></i>
-                    <span>Ganti Foto</span>
-                  </label>
-                  <input type="file" id="upload-photo-input" accept="image/*" class="hidden" />
-
-                  <!-- Bottom Info Badge Inside Frame -->
-                  <div class="absolute bottom-3.5 inset-x-3.5 z-30 px-4 py-2.5 rounded-2xl bg-slate-950/85 border border-slate-800/90 backdrop-blur-md flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2 min-w-0">
-                      <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0 animate-pulse"></span>
-                      <span class="text-xs font-medium text-slate-200 truncate">Depok, Jawa Barat • Siap Kerja</span>
-                    </div>
-                    <span class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-400 border border-sky-500/30 shrink-0">
-                      Full-Time
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. TENTANG SAYA & STATISTIK -->
-    <section id="about" class="py-20 sm:py-24 border-t border-slate-800/80 relative">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Section Heading -->
-        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
-          <span class="text-xs font-mono uppercase tracking-widest text-sky-400 font-semibold">Profil &amp; Latar Belakang</span>
-          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-2">Tentang Saya</h2>
-          <div class="w-16 h-1 bg-gradient-to-r from-sky-500 to-indigo-500 mx-auto mt-4 rounded-full"></div>
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-14">
+    <!-- Hero Section -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/25 text-cyan-300 text-xs sm:text-sm font-medium">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Photo Editor di Pippline • Open to Work
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          <!-- Narrative & Education/Location Card -->
-          <div class="lg:col-span-8 reveal">
-            <div class="h-full p-6 sm:p-8 rounded-3xl bg-[#0f172a] border border-slate-800/90 shadow-xl flex flex-col justify-between space-y-6">
-              <div class="space-y-4">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-indigo-500/10 border border-indigo-500/25 text-indigo-300 text-xs font-mono">
-                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                  <span>Kreativitas Visual &amp; Kedisiplinan Hospitality</span>
-                </div>
-                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                  Saya adalah lulusan <strong class="text-white font-semibold">SMK Putra Bangsa jurusan Multimedia</strong> dengan ketertarikan besar pada dunia visual—khususnya photo editing, fotografi, dan desain identitas merek. Berawal dari minat mengolah gambar dan visual di bangku sekolah, saat ini saya berkarier sebagai <strong class="text-white font-semibold">Photo Editor di Pippline</strong>, sekaligus memiliki pengalaman terjun langsung sebagai fotografer freelance, perancang logo untuk UMKM, serta pengelola kanal YouTube teman.
-                </p>
-                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                  Di luar bidang kreatif, pengalaman kerja saya di industri hospitality—seperti di <strong class="text-white font-semibold">Hotel Raffles Jakarta</strong> dan <strong class="text-white font-semibold">Sushi Tei</strong>—membentuk saya menjadi pribadi yang teliti, cepat beradaptasi, dan terbiasa menjaga kualitas kerja di bawah tenggat waktu yang padat. Bagi saya, karya visual yang baik bukan sekadar enak dilihat, tapi juga rapi, konsisten, dan mampu menyampaikan pesan dengan tepat.
-                </p>
-              </div>
-
-              <!-- Key Details Grid -->
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-slate-800">
-                <div class="p-3.5 rounded-2xl bg-slate-950/60 border border-slate-800/80 flex items-start gap-3">
-                  <div class="p-2 rounded-xl bg-sky-500/15 text-sky-400 shrink-0">
-                    <i data-lucide="graduation-cap" class="w-4 h-4"></i>
-                  </div>
-                  <div>
-                    <span class="block text-[11px] font-mono uppercase text-slate-400">Pendidikan Terakhir</span>
-                    <span class="text-xs sm:text-sm font-semibold text-white mt-0.5 block">SMK Putra Bangsa Depok (Multimedia)</span>
-                  </div>
-                </div>
-
-                <div class="p-3.5 rounded-2xl bg-slate-950/60 border border-slate-800/80 flex items-start gap-3">
-                  <div class="p-2 rounded-xl bg-indigo-500/15 text-indigo-400 shrink-0">
-                    <i data-lucide="map-pin" class="w-4 h-4"></i>
-                  </div>
-                  <div>
-                    <span class="block text-[11px] font-mono uppercase text-slate-400">Domisili</span>
-                    <span class="text-xs sm:text-sm font-semibold text-white mt-0.5 block">Depok, Jawa Barat, Indonesia</span>
-                  </div>
-                </div>
-
-                <div class="p-3.5 rounded-2xl bg-slate-950/60 border border-slate-800/80 flex items-start gap-3">
-                  <div class="p-2 rounded-xl bg-emerald-500/15 text-emerald-400 shrink-0">
-                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-                  </div>
-                  <div>
-                    <span class="block text-[11px] font-mono uppercase text-slate-400">Status Kerja</span>
-                    <span class="text-xs sm:text-sm font-semibold text-emerald-400 mt-0.5 block">Open to Work (Full-Time)</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 3 Statistic Cards -->
-          <div class="lg:col-span-4 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4 reveal">
-            <div class="p-6 rounded-3xl bg-[#0f172a] border border-slate-800 hover:border-sky-500/50 transition-all flex items-center gap-5">
-              <div class="w-14 h-14 rounded-2xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0">
-                <i data-lucide="folder-check" class="w-7 h-7"></i>
-              </div>
-              <div>
-                <div class="font-display text-3xl font-extrabold text-white">10+</div>
-                <div class="text-sm text-slate-400 font-medium">Project Selesai</div>
-              </div>
-            </div>
-
-            <div class="p-6 rounded-3xl bg-[#0f172a] border border-slate-800 hover:border-indigo-500/50 transition-all flex items-center gap-5">
-              <div class="w-14 h-14 rounded-2xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center shrink-0">
-                <i data-lucide="briefcase" class="w-7 h-7"></i>
-              </div>
-              <div>
-                <div class="font-display text-3xl font-extrabold text-white">3 Tahun</div>
-                <div class="text-sm text-slate-400 font-medium">Pengalaman Praktis</div>
-              </div>
-            </div>
-
-            <div class="p-6 rounded-3xl bg-[#0f172a] border border-slate-800 hover:border-emerald-500/50 transition-all flex items-center gap-5">
-              <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
-                <i data-lucide="award" class="w-7 h-7"></i>
-              </div>
-              <div>
-                <div class="font-display text-3xl font-extrabold text-white">4</div>
-                <div class="text-sm text-slate-400 font-medium">Serifikasi</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. SHOWCASE PROYEK INTERAKTIF -->
-    <section id="projects" class="py-20 sm:py-28 bg-[#0b101d] border-t border-slate-800/80 relative">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Section Heading + Filter Tabs -->
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
-          <div>
-            <span class="text-xs font-mono uppercase tracking-widest text-sky-400 font-semibold">Studi Kasus &amp; Hasil Karya</span>
-            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-2">Showcase Proyek</h2>
-            <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
-              Perbandingan file mentah (Raw) dan hasil akhir proses editing, compositing produk, serta pengelolaan konten &amp; audio video YouTube.
-            </p>
-          </div>
-
-          <!-- Interactive Category Filter -->
-          <div class="flex flex-wrap gap-2 no-print" id="project-filters">
-            <button type="button" data-project-filter="all" class="project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sky-500 text-white shadow-lg shadow-sky-500/20 transition-all">
-              Semua Proyek (4)
-            </button>
-            <button type="button" data-project-filter="retouching" class="project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-sky-500/50 hover:text-white transition-all">
-              Photo Editing &amp; Retouching
-            </button>
-            <button type="button" data-project-filter="compositing" class="project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-sky-500/50 hover:text-white transition-all">
-              Compositing
-            </button>
-            <button type="button" data-project-filter="video-audio" class="project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-sky-500/50 hover:text-white transition-all">
-              Video &amp; Audio
-            </button>
-          </div>
-        </div>
-
-        <!-- Projects Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-
-          <!-- PROJECT 1: Bola Bisbol (Raw vs Hasil Jadi) -->
-          <article data-project-cat="retouching" class="project-card p-6 sm:p-7 rounded-3xl bg-[#0f172a] border border-slate-800 hover:border-sky-500/40 transition-all flex flex-col justify-between space-y-6 reveal">
-            <div class="space-y-5">
-              <!-- Header -->
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">
-                    <i data-lucide="pen-tool" class="w-3.5 h-3.5"></i> Clipping &amp; Original Shadow
-                  </span>
-                  <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-2.5">
-                    01. Bola Bisbol — Raw vs Hasil Jadi
-                  </h3>
-                </div>
-                <button type="button" data-open-modal="baseball" class="no-print shrink-0 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-sky-500/20 text-sky-400 border border-slate-700 hover:border-sky-500/50 text-xs font-semibold flex items-center gap-1.5 transition-all">
-                  <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-                  <span>Detail</span>
-                </button>
-              </div>
-
-              <!-- Side-by-Side Comparison (Raw vs Hasil Jadi) -->
-              <div class="grid grid-cols-2 gap-3.5">
-                <!-- Raw -->
-                <div class="space-y-1.5">
-                  <div class="flex items-center justify-between text-xs">
-                    <span class="font-mono font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 rounded-md">BISBOL RAW</span>
-                    <span class="text-slate-400 text-[11px]">Foto Asli</span>
-                  </div>
-                  <div class="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 aspect-square group">
-                    <img
-                      data-asset-key="bisbol_raw"
-                      src="Bisbol Raw.jpg"
-                      onerror="this.onerror=null;this.src='https://placehold.co/600x600/0f172a/f59e0b?text=Bisbol+Raw.jpg';"
-                      alt="Bisbol Raw - Foto Asli Bola Bisbol"
-                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                    <label for="upload-bisbol-raw" title="Ganti gambar Bisbol Raw.jpg" class="no-print absolute bottom-2 right-2 cursor-pointer p-2 rounded-lg bg-slate-950/80 hover:bg-sky-500 text-slate-200 hover:text-white border border-slate-700 transition-all">
-                      <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                    </label>
-                    <input type="file" id="upload-bisbol-raw" accept="image/*" class="hidden" />
-                  </div>
-                </div>
-
-                <!-- Hasil Jadi -->
-                <div class="space-y-1.5">
-                  <div class="flex items-center justify-between text-xs">
-                    <span class="font-mono font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-0.5 rounded-md">BISBOL JADI</span>
-                    <span class="text-slate-400 text-[11px]">Hasil Proses</span>
-                  </div>
-                  <div class="relative rounded-2xl overflow-hidden bg-checker border border-sky-500/30 aspect-square group">
-                    <img
-                      data-asset-key="bisbol_jadi"
-                      src="Bisbol jadi.jpg"
-                      onerror="this.onerror=null;this.src='https://placehold.co/600x600/0f172a/34d399?text=Bisbol+jadi.jpg';"
-                      alt="Bisbol jadi - Hasil Clipping Pen Tool dan Shadow Original"
-                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                    <label for="upload-bisbol-jadi" title="Ganti gambar Bisbol jadi.jpg" class="no-print absolute bottom-2 right-2 cursor-pointer p-2 rounded-lg bg-slate-950/80 hover:bg-sky-500 text-slate-200 hover:text-white border border-slate-700 transition-all">
-                      <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                    </label>
-                    <input type="file" id="upload-bisbol-jadi" accept="image/*" class="hidden" />
-                  </div>
-                </div>
-              </div>
-
-              <!-- Process Explanation -->
-              <div class="p-4 rounded-2xl bg-slate-950/75 border border-slate-800/90 space-y-2">
-                <h4 class="text-xs font-mono uppercase tracking-wider text-sky-400 font-semibold">Proses Pengerjaan</h4>
-                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  Pada proyek ini, <strong class="text-white">Bisbol Raw</strong> menunjukkan foto asli sebelum diproses dan <strong class="text-white">Bisbol Jadi</strong> menunjukkan hasil akhir setelah diolah. Saya melakukan <strong class="text-white">clipping out menggunakan Pen Tool</strong> secara presisi mengikuti kontur bola dan jahitannya, lalu <strong class="text-white">membuat shadow original</strong> yang natural di bagian bawah agar objek terlihat menapak wajar dan bersih.
-                </p>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-800/80 text-[11px] font-mono text-slate-400">
-              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">Pen Tool Clipping</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">Original Shadow</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">Product Cleanup</span>
-            </div>
-          </article>
-
-          <!-- PROJECT 2: Model / Retouching & Color Correction (Full Body Raw vs Half Body Hasil Client) -->
-          <article data-project-cat="retouching" class="project-card p-6 sm:p-7 rounded-3xl bg-[#0f172a] border border-slate-800 hover:border-indigo-500/40 transition-all flex flex-col justify-between space-y-6 reveal">
-            <div class="space-y-5">
-              <!-- Header -->
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
-                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Retouching &amp; Skin Tone Correction
-                  </span>
-                  <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-2.5">
-                    02. Model — Full Body (Raw) vs Half Body (Client)
-                  </h3>
-                </div>
-                <button type="button" data-open-modal="model" class="no-print shrink-0 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-indigo-500/20 text-indigo-400 border border-slate-700 hover:border-indigo-500/50 text-xs font-semibold flex items-center gap-1.5 transition-all">
-                  <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-                  <span>Detail</span>
-                </button>
-              </div>
-
-              <!-- Side-by-Side Comparison (Full Body Raw vs Half Body Hasil Client) -->
-              <div class="grid grid-cols-2 gap-3.5">
-                <!-- Full Body Raw -->
-                <div class="space-y-1.5">
-                  <div class="flex items-center justify-between text-xs">
-                    <span class="font-mono font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 rounded-md">FULL BODY (RAW)</span>
-                    <span class="text-slate-400 text-[11px]">Foto Awal</span>
-                  </div>
-                  <div class="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 aspect-[4/5] group">
-                    <img
-                      data-asset-key="model_full_raw"
-                      src="437010658A_TSD_FULL BODY_jpg_5.jpg"
-                      onerror="this.onerror=null;this.src='https://placehold.co/600x750/0f172a/f59e0b?text=Full+Body+Raw.jpg';"
-                      alt="Model Full Body - Foto Raw"
-                      class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
-                    />
-                    <label for="upload-model-raw" title="Ganti gambar Full Body Raw" class="no-print absolute bottom-2 right-2 cursor-pointer p-2 rounded-lg bg-slate-950/80 hover:bg-sky-500 text-slate-200 hover:text-white border border-slate-700 transition-all">
-                      <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                    </label>
-                    <input type="file" id="upload-model-raw" accept="image/*" class="hidden" />
-                  </div>
-                </div>
-
-                <!-- Half Body Hasil Client -->
-                <div class="space-y-1.5">
-                  <div class="flex items-center justify-between text-xs">
-                    <span class="font-mono font-semibold text-sky-300 bg-sky-500/10 border border-sky-500/25 px-2.5 py-0.5 rounded-md">HALF BODY (CLIENT)</span>
-                    <span class="text-slate-400 text-[11px]">Hasil Request</span>
-                  </div>
-                  <div class="relative rounded-2xl overflow-hidden bg-checker border border-indigo-500/30 aspect-[4/5] group">
-                    <img
-                      data-asset-key="model_half_client"
-                      src="437010658A_TSD_FULL BODY_jpg_5 copy.jpg"
-                      onerror="this.onerror=null;this.src='https://placehold.co/600x750/0f172a/38bdf8?text=Half+Body+Client.jpg';"
-                      alt="Model Half Body - Hasil Request Client"
-                      class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
-                    />
-                    <label for="upload-model-half" title="Ganti gambar Half Body Hasil Client" class="no-print absolute bottom-2 right-2 cursor-pointer p-2 rounded-lg bg-slate-950/80 hover:bg-sky-500 text-slate-200 hover:text-white border border-slate-700 transition-all">
-                      <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                    </label>
-                    <input type="file" id="upload-model-half" accept="image/*" class="hidden" />
-                  </div>
-                </div>
-              </div>
-
-              <!-- Process Explanation -->
-              <div class="p-4 rounded-2xl bg-slate-950/75 border border-slate-800/90 space-y-2">
-                <h4 class="text-xs font-mono uppercase tracking-wider text-indigo-400 font-semibold">Proses Pengerjaan</h4>
-                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  Gambar <strong class="text-white">full body</strong> menunjukkan foto <strong class="text-white">raw</strong> dan gambar <strong class="text-white">half body</strong> menunjukkan hasil sesuai yang diminta <strong class="text-white">client</strong>. Saya melakukan <strong class="text-white">resizing</strong>, <strong class="text-white">clipping out menggunakan various tools</strong>, <strong class="text-white">retouching</strong> pada model, serta <strong class="text-white">color correction</strong> pada area kulit yang tampak tidak sama agar warna/tone kulit terlihat rata dan seragam.
-                </p>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-800/80 text-[11px] font-mono text-slate-400">
-              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">Resizing &amp; Framing</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">Various Tools Clipping</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">Retouching</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">Skin Tone Color Correction</span>
-            </div>
-          </article>
-
-          <!-- PROJECT 3: Stick Batsol / Baseball Bat (PNG Raw -> Clipping Out -> Composite) -->
-          <article data-project-cat="compositing" class="project-card p-6 sm:p-7 rounded-3xl bg-[#0f172a] border border-slate-800 hover:border-cyan-500/40 transition-all flex flex-col justify-between space-y-6 reveal">
-            <div class="space-y-5">
-              <!-- Header -->
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-                    <i data-lucide="layers" class="w-3.5 h-3.5"></i> PNG Raw → Clipping → Composite
-                  </span>
-                  <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-2.5">
-                    03. Stick Batsol / Baseball Bat — Compositing
-                  </h3>
-                </div>
-                <button type="button" data-open-modal="batsol" class="no-print shrink-0 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-cyan-500/20 text-cyan-400 border border-slate-700 hover:border-cyan-500/50 text-xs font-semibold flex items-center gap-1.5 transition-all">
-                  <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-                  <span>Detail</span>
-                </button>
-              </div>
-
-              <!-- Visual Showcase of Composite & Angles -->
-              <div class="space-y-3">
-                <!-- Composite Main Preview -->
-                <div class="space-y-1.5">
-                  <div class="flex items-center justify-between text-xs">
-                    <span class="font-mono font-semibold text-cyan-300 bg-cyan-500/10 border border-cyan-500/25 px-2.5 py-0.5 rounded-md">COMPOSITE LAYOUT</span>
-                    <span class="text-slate-400 text-[11px]">BATSOL0013_1 copy (1).jpg</span>
-                  </div>
-                  <div class="relative rounded-2xl overflow-hidden bg-slate-950 border border-cyan-500/25 aspect-[16/10] group">
-                    <img
-                      data-asset-key="batsol_composite"
-                      src="BATSOL0013_1 copy (1).jpg"
-                      onerror="this.onerror=null;this.src='https://placehold.co/800x500/0f172a/22d3ee?text=BATSOL0013_1+copy+(1).jpg';"
-                      alt="Stick Batsol Baseball Composite Layout"
-                      class="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-300"
-                    />
-                    <label for="upload-batsol-comp" title="Ganti gambar Composite Batsol" class="no-print absolute bottom-2 right-2 cursor-pointer p-2 rounded-lg bg-slate-950/80 hover:bg-sky-500 text-slate-200 hover:text-white border border-slate-700 transition-all">
-                      <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                    </label>
-                    <input type="file" id="upload-batsol-comp" accept="image/*" class="hidden" />
-                  </div>
-                </div>
-
-                <!-- Individual Assets (1 & 2) -->
-                <div class="grid grid-cols-2 gap-3">
-                  <div class="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1.5">
-                    <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
-                      <span>Aset 01</span>
-                      <span class="text-slate-500 truncate">BATSOL0013_1.jpg</span>
-                    </div>
-                    <div class="relative rounded-lg overflow-hidden bg-checker h-16 flex items-center justify-center">
-                      <img
-                        data-asset-key="batsol_1"
-                        src="BATSOL0013_1.jpg"
-                        onerror="this.onerror=null;this.src='https://placehold.co/400x120/0f172a/94a3b8?text=BATSOL0013_1.jpg';"
-                        alt="Stick Baseball Aset 1"
-                        class="max-h-full max-w-full object-contain"
-                      />
-                      <label for="upload-batsol-1" title="Ganti BATSOL0013_1.jpg" class="no-print absolute top-1 right-1 cursor-pointer p-1 rounded bg-slate-950/80 hover:bg-sky-500 text-slate-300 hover:text-white">
-                        <i data-lucide="upload" class="w-3 h-3"></i>
-                      </label>
-                      <input type="file" id="upload-batsol-1" accept="image/*" class="hidden" />
-                    </div>
-                  </div>
-
-                  <div class="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1.5">
-                    <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
-                      <span>Aset 02</span>
-                      <span class="text-slate-500 truncate">BATSOL0013_2.jpg</span>
-                    </div>
-                    <div class="relative rounded-lg overflow-hidden bg-checker h-16 flex items-center justify-center">
-                      <img
-                        data-asset-key="batsol_2"
-                        src="BATSOL0013_2.jpg"
-                        onerror="this.onerror=null;this.src='https://placehold.co/400x120/0f172a/94a3b8?text=BATSOL0013_2.jpg';"
-                        alt="Stick Baseball Detail Aset 2"
-                        class="max-h-full max-w-full object-contain"
-                      />
-                      <label for="upload-batsol-2" title="Ganti BATSOL0013_2.jpg" class="no-print absolute top-1 right-1 cursor-pointer p-1 rounded bg-slate-950/80 hover:bg-sky-500 text-slate-300 hover:text-white">
-                        <i data-lucide="upload" class="w-3 h-3"></i>
-                      </label>
-                      <input type="file" id="upload-batsol-2" accept="image/*" class="hidden" />
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Process Explanation -->
-              <div class="p-4 rounded-2xl bg-slate-950/75 border border-slate-800/90 space-y-2">
-                <h4 class="text-xs font-mono uppercase tracking-wider text-cyan-400 font-semibold">Proses Pengerjaan</h4>
-                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  Pada proyek <strong class="text-white">stick batsol / baseball</strong> ini, saya melakukan <strong class="text-white">resizing satu per satu</strong> dari file raw berbentuk <strong class="text-white">PNG</strong>, melakukan <strong class="text-white">clipping out</strong> secara rapi, lalu <strong class="text-white">menggabungkannya (composite)</strong> sehingga tampilan keseluruhan maupun detail ukiran/grafisnya tersusun proporsional dan siap pakai.
-                </p>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-800/80 text-[11px] font-mono text-slate-400">
-              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">PNG Raw Resizing</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">Clipping Out</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">Product Composite</span>
-            </div>
-          </article>
-
-          <!-- PROJECT 4: YouTube Content Management, Video Editing & Audio Mixing/Mastering -->
-          <article data-project-cat="video-audio" class="project-card p-6 sm:p-7 rounded-3xl bg-[#0f172a] border border-slate-800 hover:border-emerald-500/40 transition-all flex flex-col justify-between space-y-6 reveal">
-            <div class="space-y-5">
-              <!-- Header -->
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                    <i data-lucide="youtube" class="w-3.5 h-3.5"></i> Channel Management • Video • Audio
-                  </span>
-                  <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-2.5">
-                    04. YouTube — @arifheight9120
-                  </h3>
-                </div>
-                <button type="button" data-open-modal="youtube" class="no-print shrink-0 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-emerald-500/20 text-emerald-400 border border-slate-700 hover:border-emerald-500/50 text-xs font-semibold flex items-center gap-1.5 transition-all">
-                  <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-                  <span>Detail</span>
-                </button>
-              </div>
-
-              <!-- Channel Highlight Box -->
-              <div class="p-5 rounded-2xl bg-gradient-to-br from-slate-950 via-[#0d1526] to-indigo-950/30 border border-slate-800 space-y-4">
-                <div class="flex items-center justify-between gap-3">
-                  <div class="flex items-center gap-3.5 min-w-0">
-                    <div class="w-12 h-12 rounded-2xl bg-red-500/15 border border-red-500/30 text-red-400 flex items-center justify-center shrink-0">
-                      <i data-lucide="play-square" class="w-6 h-6"></i>
-                    </div>
-                    <div class="min-w-0">
-                      <div class="font-display font-bold text-base text-white truncate">Arif Height (@arifheight9120)</div>
-                      <div class="text-xs font-mono text-slate-400 truncate">youtube.com/@arifheight9120/videos</div>
-                    </div>
-                  </div>
-                  <a href="https://www.youtube.com/@arifheight9120/videos" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-lg shadow-red-600/20 transition-all">
-                    <span>Buka Kanal</span>
-                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                  </a>
-                </div>
-
-                <!-- Scope Breakdown Pills -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-slate-800/80 text-xs">
-                  <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
-                    <div class="font-semibold text-white flex items-center gap-1.5">
-                      <i data-lucide="layout-list" class="w-3.5 h-3.5 text-sky-400"></i> Manajemen Konten
-                    </div>
-                    <p class="text-[11px] text-slate-400 mt-1">Alur publikasi &amp; pengelolaan konten kanal</p>
-                  </div>
-
-                  <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
-                    <div class="font-semibold text-white flex items-center gap-1.5">
-                      <i data-lucide="film" class="w-3.5 h-3.5 text-indigo-400"></i> Video Editor
-                    </div>
-                    <p class="text-[11px] text-slate-400 mt-1">Penyuntingan &amp; penyusunan alur video</p>
-                  </div>
-
-                  <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
-                    <div class="font-semibold text-white flex items-center gap-1.5">
-                      <i data-lucide="audio-waveform" class="w-3.5 h-3.5 text-emerald-400"></i> Mixing &amp; Mastering
-                    </div>
-                    <p class="text-[11px] text-slate-400 mt-1">Khusus video reguler (bukan YouTube Shorts)</p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Process Explanation -->
-              <div class="p-4 rounded-2xl bg-slate-950/75 border border-slate-800/90 space-y-2">
-                <h4 class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">Peran &amp; Tanggung Jawab</h4>
-                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  Pada kanal <a href="https://www.youtube.com/@arifheight9120/videos" target="_blank" rel="noopener noreferrer" class="text-sky-400 underline hover:text-sky-300">@arifheight9120</a>, saya berperan sebagai <strong class="text-white">manajemen konten</strong> serta <strong class="text-white">editor video</strong> untuk video-video pada kanal tersebut, dan melakukan <strong class="text-white">mixing serta mastering audio khusus pada video selain YouTube Shorts</strong> agar kualitas suara jernih, seimbang, dan nyaman didengar.
-                </p>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-800/80 text-[11px] font-mono text-slate-400">
-              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">Content Management</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">Video Editing</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">Audio Mixing &amp; Mastering (Non-Shorts)</span>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. KEAHLIAN & TOOLS -->
-    <section id="skills" class="py-20 sm:py-28 bg-[#090d16] border-t border-slate-800/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Section Heading -->
-        <div class="text-center max-w-2xl mx-auto mb-16 reveal">
-          <span class="text-xs font-mono uppercase tracking-widest text-sky-400 font-semibold">Kompetensi &amp; Perangkat Lunak</span>
-          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-2">Keahlian &amp; Tools</h2>
-          <div class="w-16 h-1 bg-gradient-to-r from-sky-500 to-indigo-500 mx-auto mt-4 rounded-full"></div>
-        </div>
-
-        <!-- 4 Core Skill Pillars -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
-          <div class="p-6 rounded-3xl bg-[#0f172a] border border-slate-800 hover:border-sky-500/50 transition-all group reveal">
-            <div class="w-12 h-12 rounded-2xl bg-sky-500/15 text-sky-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
-              <i data-lucide="wand-2" class="w-6 h-6"></i>
-            </div>
-            <h3 class="font-display font-bold text-lg text-white mb-2">Photo Editing &amp; Retouching</h3>
-            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              Clipping out, skin tone color correction, retouching, serta pembuatan shadow dan komposisi aset visual sesuai standar produksi.
-            </p>
-          </div>
-
-          <div class="p-6 rounded-3xl bg-[#0f172a] border border-slate-800 hover:border-indigo-500/50 transition-all group reveal">
-            <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
-              <i data-lucide="aperture" class="w-6 h-6"></i>
-            </div>
-            <h3 class="font-display font-bold text-lg text-white mb-2">Photography</h3>
-            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              Pengambilan gambar foto dan video untuk kebutuhan klien lepas, produk, serta dokumentasi lapangan.
-            </p>
-          </div>
-
-          <div class="p-6 rounded-3xl bg-[#0f172a] border border-slate-800 hover:border-cyan-500/50 transition-all group reveal">
-            <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
-              <i data-lucide="shapes" class="w-6 h-6"></i>
-            </div>
-            <h3 class="font-display font-bold text-lg text-white mb-2">Brand &amp; Logo Design</h3>
-            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              Perancangan logo, identitas merek untuk UMKM, serta desain kolase dan materi visual siap publikasi.
-            </p>
-          </div>
-
-          <div class="p-6 rounded-3xl bg-[#0f172a] border border-slate-800 hover:border-emerald-500/50 transition-all group reveal">
-            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
-              <i data-lucide="youtube" class="w-6 h-6"></i>
-            </div>
-            <h3 class="font-display font-bold text-lg text-white mb-2">Content &amp; Channel Management</h3>
-            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              Pengelolaan konten kanal YouTube, penyuntingan video, serta audio mixing &amp; mastering pada video reguler (non-Shorts).
-            </p>
-          </div>
-        </div>
-
-        <!-- Interactive Tools Showcase -->
-        <div class="p-6 sm:p-8 rounded-3xl bg-[#0f172a] border border-slate-800 space-y-6 reveal">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-800">
-            <div>
-              <h3 class="font-display font-bold text-xl text-white">Tools &amp; Software yang Dikuasai</h3>
-              <p class="text-xs sm:text-sm text-slate-400 mt-1">Perangkat lunak produksi visual, audio, video, dan pengembangan dasar</p>
-            </div>
-
-            <!-- Interactive Category Filter -->
-            <div class="flex flex-wrap gap-2 no-print" id="tool-filters">
-              <button type="button" data-tool-filter="all" class="tool-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-sky-500 text-white transition-all">Semua</button>
-              <button type="button" data-tool-filter="photo" class="tool-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition-all">Photo &amp; Design</button>
-              <button type="button" data-tool-filter="video" class="tool-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition-all">Video &amp; Konten</button>
-              <button type="button" data-tool-filter="dev" class="tool-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition-all">Code</button>
-            </div>
-          </div>
-
-          <!-- Tools Grid -->
-          <div id="tools-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5">
-            <div data-tool-cat="photo" class="tool-item p-4 rounded-2xl bg-slate-950/70 border border-slate-800 hover:border-sky-500/50 flex items-center gap-3.5 transition-all">
-              <div class="w-10 h-10 rounded-xl bg-[#001E36] border border-[#31A8FF]/40 text-[#31A8FF] font-display font-extrabold text-sm flex items-center justify-center shrink-0">
-                Ps
-              </div>
-              <div>
-                <h4 class="text-sm font-bold text-white">Adobe Photoshop</h4>
-                <span class="text-[11px] text-slate-400">Retouching &amp; Clipping</span>
-              </div>
-            </div>
-
-            <div data-tool-cat="photo" class="tool-item p-4 rounded-2xl bg-slate-950/70 border border-slate-800 hover:border-amber-500/50 flex items-center gap-3.5 transition-all">
-              <div class="w-10 h-10 rounded-xl bg-[#330000] border border-[#FF9A00]/40 text-[#FF9A00] font-display font-extrabold text-sm flex items-center justify-center shrink-0">
-                Ai
-              </div>
-              <div>
-                <h4 class="text-sm font-bold text-white">Adobe Illustrator</h4>
-                <span class="text-[11px] text-slate-400">Logo &amp; Vector Design</span>
-              </div>
-            </div>
-
-            <div data-tool-cat="photo" class="tool-item p-4 rounded-2xl bg-slate-950/70 border border-slate-800 hover:border-sky-400/50 flex items-center gap-3.5 transition-all">
-              <div class="w-10 h-10 rounded-xl bg-[#001E36] border border-[#31A8FF]/40 text-[#31A8FF] font-display font-extrabold text-sm flex items-center justify-center shrink-0">
-                Lr
-              </div>
-              <div>
-                <h4 class="text-sm font-bold text-white">Adobe Lightroom</h4>
-                <span class="text-[11px] text-slate-400">Color Grading &amp; Tone</span>
-              </div>
-            </div>
-
-            <div data-tool-cat="video" class="tool-item p-4 rounded-2xl bg-slate-950/70 border border-slate-800 hover:border-indigo-500/50 flex items-center gap-3.5 transition-all">
-              <div class="w-10 h-10 rounded-xl bg-[#00005B] border border-[#9999FF]/40 text-[#9999FF] font-display font-extrabold text-sm flex items-center justify-center shrink-0">
-                Pr
-              </div>
-              <div>
-                <h4 class="text-sm font-bold text-white">Adobe Premiere Pro</h4>
-                <span class="text-[11px] text-slate-400">Video &amp; Audio Mastering</span>
-              </div>
-            </div>
-
-            <div data-tool-cat="video" class="tool-item p-4 rounded-2xl bg-slate-950/70 border border-slate-800 hover:border-slate-500 flex items-center gap-3.5 transition-all">
-              <div class="w-10 h-10 rounded-xl bg-slate-800 border border-slate-600 text-white flex items-center justify-center shrink-0">
-                <i data-lucide="scissors" class="w-5 h-5"></i>
-              </div>
-              <div>
-                <h4 class="text-sm font-bold text-white">CapCut</h4>
-                <span class="text-[11px] text-slate-400">Video &amp; Content Edit</span>
-              </div>
-            </div>
-
-            <div data-tool-cat="photo video" class="tool-item p-4 rounded-2xl bg-slate-950/70 border border-slate-800 hover:border-cyan-500/50 flex items-center gap-3.5 transition-all">
-              <div class="w-10 h-10 rounded-xl bg-cyan-950 border border-cyan-400/40 text-cyan-300 font-display font-extrabold text-sm flex items-center justify-center shrink-0">
-                Cv
-              </div>
-              <div>
-                <h4 class="text-sm font-bold text-white">Canva</h4>
-                <span class="text-[11px] text-slate-400">Visual &amp; Layout Design</span>
-              </div>
-            </div>
-
-            <div data-tool-cat="dev" class="tool-item p-4 rounded-2xl bg-slate-950/70 border border-slate-800 hover:border-blue-500/50 flex items-center gap-3.5 transition-all">
-              <div class="w-10 h-10 rounded-xl bg-blue-950 border border-blue-400/40 text-blue-400 flex items-center justify-center shrink-0">
-                <i data-lucide="code-2" class="w-5 h-5"></i>
-              </div>
-              <div>
-                <h4 class="text-sm font-bold text-white">VS Code</h4>
-                <span class="text-[11px] text-slate-400">Web &amp; Code Editor</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Extra Competencies Footer -->
-          <div class="pt-4 border-t border-slate-800/80 flex flex-wrap items-center gap-2.5 text-xs">
-            <span class="text-slate-400 font-medium mr-1">Keahlian Pendukung:</span>
-            <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">Audio Mastering</span>
-            <span class="px-3 py-1 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/20">Video Editor</span>
-            <span class="px-3 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20">Cook</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. PENGALAMAN KERJA (VERTICAL TIMELINE) -->
-    <section id="experience" class="py-20 sm:py-28 bg-[#0b101d] border-t border-slate-800/80">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Section Heading -->
-        <div class="text-center max-w-2xl mx-auto mb-16 reveal">
-          <span class="text-xs font-mono uppercase tracking-widest text-sky-400 font-semibold">Rekam Jejak Profesional</span>
-          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-2">Pengalaman Kerja</h2>
-          <div class="w-16 h-1 bg-gradient-to-r from-sky-500 to-indigo-500 mx-auto mt-4 rounded-full"></div>
-        </div>
-
-        <!-- Timeline Container -->
-        <div class="relative border-l-2 border-sky-500/30 ml-3 sm:ml-6 space-y-10">
-
-          <!-- Experience 1: Pippline -->
-          <div class="relative pl-7 sm:pl-10 reveal">
-            <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-sky-400 border-4 border-[#0b101d] shadow-[0_0_14px_rgba(56,189,248,0.8)]"></span>
-            <div class="p-6 sm:p-7 rounded-3xl bg-[#0f172a] border border-sky-500/35 shadow-lg">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">
-                  Februari 2026 – Sekarang
-                </span>
-                <span class="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-lg">Posisi Saat Ini</span>
-              </div>
-              <h3 class="font-display text-xl font-bold text-white">Photo Editor</h3>
-              <p class="text-sm font-semibold text-sky-400 mb-4">Pippline</p>
-              <ul class="space-y-2.5 text-sm text-slate-300">
-                <li class="flex items-start gap-2.5">
-                  <i data-lucide="check" class="w-4 h-4 text-sky-400 shrink-0 mt-0.5"></i>
-                  <span>Bertanggung jawab melakukan penyuntingan dan pengolahan foto sesuai standar kualitas dan alur produksi perusahaan.</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <i data-lucide="check" class="w-4 h-4 text-sky-400 shrink-0 mt-0.5"></i>
-                  <span>Menjaga konsistensi visual, detail, dan ketepatan waktu penyelesaian aset foto dalam setiap proyek.</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Experience 2: Sushi Tei -->
-          <div class="relative pl-7 sm:pl-10 reveal">
-            <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-indigo-500 border-4 border-[#0b101d]"></span>
-            <div class="p-6 sm:p-7 rounded-3xl bg-[#0f172a] border border-slate-800 hover:border-indigo-500/40 transition-all">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-indigo-500/15 text-indigo-300">
-                  Agustus 2023 – Agustus 2025
-                </span>
-                <span class="text-xs font-mono text-slate-400">Kontrak 2 Tahun</span>
-              </div>
-              <h3 class="font-display text-xl font-bold text-white">Cook (Koki)</h3>
-              <p class="text-sm font-semibold text-indigo-400 mb-4">Sushi Tei</p>
-              <ul class="space-y-2.5 text-sm text-slate-300">
-                <li class="flex items-start gap-2.5">
-                  <i data-lucide="check" class="w-4 h-4 text-indigo-400 shrink-0 mt-0.5"></i>
-                  <span>Menyiapkan dan mengolah hidangan sesuai standar kualitas, kebersihan, dan kecepatan penyajian restoran.</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <i data-lucide="check" class="w-4 h-4 text-indigo-400 shrink-0 mt-0.5"></i>
-                  <span>Terbiasa bekerja dalam tim dengan ritme kerja tinggi (fast-paced), menjaga ketelitian detail, serta konsisten memenuhi target operasional selama masa kontrak 2 tahun.</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Experience 3: Hotel Raffles Jakarta -->
-          <div class="relative pl-7 sm:pl-10 reveal">
-            <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-cyan-500 border-4 border-[#0b101d]"></span>
-            <div class="p-6 sm:p-7 rounded-3xl bg-[#0f172a] border border-slate-800 hover:border-cyan-500/40 transition-all">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-cyan-500/15 text-cyan-300">
-                  2022 – 2023 (± 1 Tahun)
-                </span>
-                <span class="text-xs font-mono text-slate-400">Hospitality Bintang 5</span>
-              </div>
-              <h3 class="font-display text-xl font-bold text-white">Banquet Staff (Part-Time)</h3>
-              <p class="text-sm font-semibold text-cyan-400 mb-4">Hotel Raffles Jakarta</p>
-              <ul class="space-y-2.5 text-sm text-slate-300">
-                <li class="flex items-start gap-2.5">
-                  <i data-lucide="check" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
-                  <span>Mendukung operasional penyiapan dan pelayanan acara berskala hotel bintang lima sesuai standar hospitality profesional.</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <i data-lucide="check" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
-                  <span>Melatih ketahanan kerja di bawah tekanan, manajemen waktu, komunikasi tim, dan perhatian tinggi terhadap kerapian tampilan.</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Experience 4: Freelance Photographer, Videographer & Editor -->
-          <div class="relative pl-7 sm:pl-10 reveal">
-            <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-emerald-500 border-4 border-[#0b101d]"></span>
-            <div class="p-6 sm:p-7 rounded-3xl bg-[#0f172a] border border-slate-800 hover:border-emerald-500/40 transition-all">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-500/15 text-emerald-300">
-                  2022 (± 3–6 Bulan)
-                </span>
-                <span class="text-xs font-mono text-slate-400">Creative Freelance</span>
-              </div>
-              <h3 class="font-display text-xl font-bold text-white">Freelance Photographer, Videographer &amp; Editor</h3>
-              <p class="text-sm font-semibold text-emerald-400 mb-4">Proyek Klien Lepas &amp; Produksi Visual</p>
-              <ul class="space-y-2.5 text-sm text-slate-300">
-                <li class="flex items-start gap-2.5">
-                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-                  <span>Menangani pengambilan gambar (foto dan video) sesuai kebutuhan klien lepas.</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-                  <span>Melakukan penyuntingan video (video editing) serta membuat desain kolase foto untuk hasil akhir yang siap publikasi.</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. KONTAK & REKRUTMEN -->
-    <section id="contact" class="py-20 sm:py-28 bg-[#090d16] border-t border-slate-800/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Section Heading -->
-        <div class="text-center max-w-2xl mx-auto mb-16 reveal">
-          <span class="text-xs font-mono uppercase tracking-widest text-sky-400 font-semibold">Terbuka untuk Peluang Kerja</span>
-          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-2">Hubungi Saya</h2>
-          <p class="text-slate-400 mt-3 text-sm sm:text-base">
-            Bapak/Ibu HRD maupun Rekruter dapat menghubungi saya secara langsung melalui WhatsApp atau Email untuk diskusi peluang kerja maupun jadwal wawancara.
+        <div class="space-y-2">
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+            Muhammad Rifqi Nurussyahban
+          </h1>
+          <p class="text-base sm:text-lg font-semibold text-cyan-300">
+            Photo Editor | Freelance Photographer | Graphic Designer
           </p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <!-- Left Contact Cards -->
-          <div class="lg:col-span-5 space-y-4 reveal">
-            <!-- WhatsApp Card -->
-            <div class="p-6 rounded-3xl bg-[#0f172a] border border-slate-800 hover:border-emerald-500/40 transition-all flex items-start gap-4">
-              <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
-                <i data-lucide="phone-call" class="w-6 h-6"></i>
-              </div>
-              <div class="min-w-0 flex-1">
-                <h3 class="font-display font-bold text-white">WhatsApp / Telepon</h3>
-                <p class="text-sm text-slate-300 font-mono mt-0.5">089531470026</p>
-                <div class="flex flex-wrap items-center gap-3 mt-3">
-                  <a href="https://wa.me/6289531470026?text=Halo%20Muhammad%20Rifqi%20Nurussyahban%2C%20kami%20ingin%20mengundang%20Anda%20untuk%20diskusi%20peluang%20kerja." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300">
-                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                    <span>Chat WhatsApp</span>
-                  </a>
-                  <button type="button" data-copy="089531470026" class="copy-btn inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-white">
-                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                    <span>Salin Nomor</span>
-                  </button>
-                </div>
-              </div>
-            </div>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          Seorang kreator visual yang berfokus pada pengolahan foto, fotografi, dan desain identitas merek. Saat ini berkarier sebagai Photo Editor di Pippline, dengan pengalaman lapangan sebagai fotografer lepas, perancang logo untuk UMKM, serta pengelola operasional kanal YouTube. Memiliki rekam jejak kerja berstandar tinggi dan cepat beradaptasi di industri hospitality (Hotel Raffles Jakarta &amp; Sushi Tei), menjadikan saya terbiasa bekerja detail, tepat waktu, dan komunikatif dalam setiap proyek kreatif.
+        </p>
 
-            <!-- Email Card -->
-            <div class="p-6 rounded-3xl bg-[#0f172a] border border-slate-800 hover:border-sky-500/40 transition-all flex items-start gap-4">
-              <div class="w-12 h-12 rounded-2xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0">
-                <i data-lucide="mail" class="w-6 h-6"></i>
-              </div>
-              <div class="min-w-0 flex-1">
-                <h3 class="font-display font-bold text-white">Email</h3>
-                <p class="text-sm text-slate-300 font-mono truncate mt-0.5">embotkiki@gmail.com</p>
-                <div class="flex flex-wrap items-center gap-3 mt-3">
-                  <a href="mailto:embotkiki@gmail.com" class="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-400 hover:text-sky-300">
-                    <i data-lucide="send" class="w-3.5 h-3.5"></i>
-                    <span>Kirim Email</span>
-                  </a>
-                  <button type="button" data-copy="embotkiki@gmail.com" class="copy-btn inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-white">
-                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                    <span>Salin Email</span>
-                  </button>
-                </div>
-              </div>
-            </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-slate-200">Photographer (Freelance)</span>
+          <span class="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-slate-200">Graphic Design</span>
+          <span class="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-slate-200">Audio Mastering</span>
+          <span class="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-slate-200">Photo Editor</span>
+          <span class="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-slate-200">Video Editor</span>
+          <span class="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-slate-200">Cook</span>
+        </div>
 
-            <!-- Location Card -->
-            <div class="p-6 rounded-3xl bg-gradient-to-br from-sky-500/10 via-indigo-500/10 to-[#0f172a] border border-sky-500/25">
-              <div class="flex items-center gap-3.5">
-                <div class="w-11 h-11 rounded-2xl bg-sky-500 text-white flex items-center justify-center shrink-0">
-                  <i data-lucide="map-pin" class="w-5 h-5"></i>
-                </div>
-                <div>
-                  <h3 class="font-display font-bold text-white">Lokasi &amp; Area Kerja</h3>
-                  <p class="text-sm text-slate-300 mt-0.5">Depok, Jawa Barat, Indonesia</p>
-                </div>
-              </div>
-              <div class="mt-4 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
-                <span>Jabodetabek / On-Site / Hybrid</span>
-                <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 font-semibold">Open to Work</span>
-              </div>
+        <div class="flex flex-wrap gap-3 pt-1 no-print">
+          <a href="https://wa.me/6289531470026" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition">
+            WhatsApp: 089531470026
+          </a>
+          <a href="mailto:embotkikI@gmail.com" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm transition">
+            Email: embotkikI@gmail.com
+          </a>
+        </div>
+
+        <!-- Highlight Stats -->
+        <div class="grid grid-cols-3 gap-3 pt-2">
+          <div class="glass-card rounded-2xl p-4">
+            <div class="text-xl sm:text-2xl font-extrabold text-cyan-400">10+</div>
+            <div class="text-xs text-slate-300 mt-0.5">Project Selesai</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4">
+            <div class="text-xl sm:text-2xl font-extrabold text-cyan-400">3 Tahun</div>
+            <div class="text-xs text-slate-300 mt-0.5">Pengalaman Praktis</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4">
+            <div class="text-xl sm:text-2xl font-extrabold text-cyan-400">4</div>
+            <div class="text-xs text-slate-300 mt-0.5">Serifikasi</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile Photo Card -->
+      <div class="lg:col-span-5">
+        <div class="glass-card rounded-3xl p-4 sm:p-5 shadow-2xl">
+          <div class="relative rounded-2xl overflow-hidden bg-gradient-to-b from-slate-800 to-slate-950 aspect-[3/4] flex items-center justify-center border border-white/10">
+            <img
+              src="Potret%20Pria%20Muda%20dengan%20Jaket%20Gelap_2.png"
+              alt="Foto Profil Muhammad Rifqi Nurussyahban"
+              class="w-full h-full object-cover object-top"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <div class="hidden p-6 text-center text-xs text-slate-400">
+              Letakkan file <code class="text-cyan-300">Potret Pria Muda dengan Jaket Gelap_2.png</code> di folder yang sama dengan <code class="text-cyan-300">index.html</code>.
             </div>
           </div>
-
-          <!-- Right Quick Recruitment Message Form -->
-          <div id="contact-form-wrapper" class="lg:col-span-7 reveal">
-            <form id="recruitment-form" class="p-6 sm:p-8 rounded-3xl bg-[#0f172a] border border-slate-800 shadow-xl space-y-5">
-              <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-                <div>
-                  <h3 class="font-display font-bold text-lg text-white">Kirim Undangan Wawancara / Pesan Cepat</h3>
-                  <p class="text-xs text-slate-400 mt-0.5">Pesan akan langsung diteruskan ke WhatsApp atau aplikasi Email Anda</p>
-                </div>
-                <i data-lucide="sparkles" class="w-5 h-5 text-sky-400"></i>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="recruiter-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Nama HRD / Perusahaan *</label>
-                  <input type="text" id="recruiter-name" required placeholder="Contoh: Ibu Rina - PT Kreatif Media" class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-800 text-white text-sm focus:outline-none focus:border-sky-500 transition-colors" />
-                </div>
-                <div>
-                  <label for="job-position" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Posisi yang Ditawarkan *</label>
-                  <input type="text" id="job-position" required placeholder="Contoh: Photo Editor / Graphic Designer" class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-800 text-white text-sm focus:outline-none focus:border-sky-500 transition-colors" />
-                </div>
-              </div>
-
-              <div>
-                <label for="recruiter-message" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Detail Pesan / Jadwal Wawancara *</label>
-                <textarea id="recruiter-message" rows="4" required placeholder="Tuliskan informasi singkat mengenai posisi, sistem kerja, atau jadwal wawancara..." class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-800 text-white text-sm focus:outline-none focus:border-sky-500 transition-colors resize-none"></textarea>
-              </div>
-
-              <div class="flex flex-wrap items-center gap-3 pt-1">
-                <button type="submit" data-channel="whatsapp" class="flex-1 sm:flex-none px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-semibold text-sm shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition-all">
-                  <i data-lucide="message-circle" class="w-4 h-4"></i>
-                  <span>Kirim via WhatsApp</span>
-                </button>
-                <button type="submit" data-channel="email" class="flex-1 sm:flex-none px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-semibold text-sm flex items-center justify-center gap-2 transition-all">
-                  <i data-lucide="mail" class="w-4 h-4 text-sky-400"></i>
-                  <span>Kirim via Email</span>
-                </button>
-              </div>
-            </form>
+          <div class="mt-4 flex items-center justify-between text-xs text-slate-300 px-1">
+            <span>Domisili: Depok, Jawa Barat, Indonesia</span>
+            <span class="text-cyan-400 font-medium">SMK Putra Bangsa Depok</span>
           </div>
         </div>
       </div>
     </section>
-  </main>
 
-  <!-- 8. PROJECT DETAIL / COMPARISON MODAL -->
-  <div id="project-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
-    <div class="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#0f172a] border border-slate-700/80 shadow-2xl p-6 sm:p-8 space-y-6">
-      <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
-        <div>
-          <span id="modal-badge" class="inline-block px-3 py-1 rounded-full text-xs font-mono font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30 mb-2"></span>
-          <h3 id="modal-title" class="font-display text-2xl font-bold text-white"></h3>
-        </div>
-        <button id="close-modal-btn" type="button" aria-label="Tutup Modal" class="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 transition-colors">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <div id="modal-gallery" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-
-      <div class="p-4 sm:p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
-        <h4 class="text-xs font-mono uppercase tracking-wider text-sky-400 font-semibold">Penjelasan Proses &amp; Teknis</h4>
-        <p id="modal-desc" class="text-sm text-slate-300 leading-relaxed"></p>
-      </div>
-    </div>
-  </div>
-
-  <!-- 9. FOOTER -->
-  <footer class="border-t border-slate-800/80 bg-[#070a12] py-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="text-center sm:text-left">
-        <p class="text-sm text-slate-400">
-          &copy; <span id="current-year"></span> <strong class="text-white">Muhammad Rifqi Nurussyahban</strong>. All rights reserved.
+    <!-- Tentang Saya & Pendidikan -->
+    <section id="tentang" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-8 glass-card rounded-3xl p-6 sm:p-8 space-y-4">
+        <h2 class="text-2xl font-bold text-white">Tentang Saya</h2>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          Saya adalah lulusan SMK Putra Bangsa jurusan Multimedia dengan ketertarikan besar pada dunia visual—khususnya photo editing, fotografi, dan desain identitas merek. Berawal dari minat mengolah gambar dan visual di bangku sekolah, saat ini saya berkarier sebagai Photo Editor di Pippline, sekaligus memiliki pengalaman terjun langsung sebagai fotografer freelance, perancang logo untuk UMKM, serta pengelola kanal YouTube teman. Di luar bidang kreatif, pengalaman kerja saya di industri hospitality—seperti di Hotel Raffles Jakarta dan Sushi Tei—membentuk saya menjadi pribadi yang teliti, cepat beradaptasi, dan terbiasa menjaga kualitas kerja di bawah tenggat waktu yang padat. Bagi saya, karya visual yang baik bukan sekadar enak dilihat, tapi juga rapi, konsisten, dan mampu menyampaikan pesan dengan tepat.
         </p>
-        <p class="text-xs text-slate-500 mt-0.5">Depok, Jawa Barat, Indonesia • Photo Editor &amp; Visual Creator</p>
       </div>
 
-      <button id="back-to-top" type="button" class="px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-sky-500/50 text-xs font-semibold text-slate-300 flex items-center gap-2 transition-all group">
-        <span>Kembali ke Atas</span>
-        <i data-lucide="arrow-up" class="w-4 h-4 text-sky-400 group-hover:-translate-y-0.5 transition-transform"></i>
-      </button>
-    </div>
-  </footer>
+      <div class="lg:col-span-4 glass-card rounded-3xl p-6 sm:p-8 space-y-4">
+        <h2 class="text-xl font-bold text-white">Profil Singkat</h2>
+        <ul class="space-y-3 text-sm text-slate-300">
+          <li>
+            <span class="block text-xs uppercase tracking-wider text-slate-400">Pendidikan Terakhir</span>
+            <span class="font-semibold text-white">SMK Putra Bangsa Depok (Multimedia)</span>
+          </li>
+          <li>
+            <span class="block text-xs uppercase tracking-wider text-slate-400">Domisili</span>
+            <span class="font-semibold text-white">Depok, Jawa Barat, Indonesia</span>
+          </li>
+          <li>
+            <span class="block text-xs uppercase tracking-wider text-slate-400">Status Karier</span>
+            <span class="font-semibold text-emerald-300">Open to Work (Fokus Cari Kerja)</span>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-  <!-- Interactive Scripts -->
-  <script>
-    // Initialize Lucide Icons
-    lucide.createIcons();
+    <!-- Skills & Tools -->
+    <section id="keahlian" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-4">
+        <h2 class="text-2xl font-bold text-white">Skills</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 font-medium text-slate-100">
+            Photo Editing &amp; Retouching
+          </div>
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 font-medium text-slate-100">
+            Photography
+          </div>
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 font-medium text-slate-100">
+            Brand &amp; Logo Design
+          </div>
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 font-medium text-slate-100">
+            Content &amp; Channel Management
+          </div>
+        </div>
+      </div>
 
-    // Set Current Year
-    document.getElementById('current-year').textContent = new Date().getFullYear();
+      <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-4">
+        <h2 class="text-2xl font-bold text-white">Tools</h2>
+        <div class="flex flex-wrap gap-2.5">
+          <span class="px-4 py-2 rounded-xl bg-cyan-500/10 border border-cyan-400/25 text-cyan-200 text-sm font-medium">Adobe Photoshop</span>
+          <span class="px-4 py-2 rounded-xl bg-cyan-500/10 border border-cyan-400/25 text-cyan-200 text-sm font-medium">Adobe Illustrator</span>
+          <span class="px-4 py-2 rounded-xl bg-cyan-500/10 border border-cyan-400/25 text-cyan-200 text-sm font-medium">Adobe Premiere Pro</span>
+          <span class="px-4 py-2 rounded-xl bg-cyan-500/10 border border-cyan-400/25 text-cyan-200 text-sm font-medium">CapCut</span>
+          <span class="px-4 py-2 rounded-xl bg-cyan-500/10 border border-cyan-400/25 text-cyan-200 text-sm font-medium">Canva</span>
+          <span class="px-4 py-2 rounded-xl bg-cyan-500/10 border border-cyan-400/25 text-cyan-200 text-sm font-medium">VS Code</span>
+          <span class="px-4 py-2 rounded-xl bg-cyan-500/10 border border-cyan-400/25 text-cyan-200 text-sm font-medium">Adobe Lightroom</span>
+        </div>
+      </div>
+    </section>
 
-    // Toast Notification Utility (No alert() used)
-    function showToast(message) {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      toast.className = 'pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl bg-slate-900/95 border border-sky-500/40 text-sky-200 shadow-2xl glass-panel text-xs sm:text-sm font-medium transform translate-y-4 opacity-0 transition-all duration-300';
-      toast.innerHTML = `
-        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-        <span>${message}</span>
-      `;
-      container.appendChild(toast);
-      lucide.createIcons();
+    <!-- Pengalaman Kerja -->
+    <section id="pengalaman" class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+      <h2 class="text-2xl font-bold text-white">Pengalaman Kerja</h2>
 
-      requestAnimationFrame(() => {
-        toast.classList.remove('translate-y-4', 'opacity-0');
-      });
+      <div class="space-y-6 border-l border-cyan-400/30 pl-5 sm:pl-7">
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-cyan-400">Februari 2026 – Sekarang</div>
+          <h3 class="text-lg font-bold text-white">1. Photo Editor — Pippline</h3>
+          <ul class="list-disc list-inside text-sm text-slate-300 space-y-1">
+            <li>Bertanggung jawab melakukan penyuntingan dan pengolahan foto sesuai standar kualitas dan alur produksi perusahaan.</li>
+            <li>Menjaga konsistensi visual, detail, dan ketepatan waktu penyelesaian aset foto dalam setiap proyek.</li>
+          </ul>
+        </div>
 
-      setTimeout(() => {
-        toast.classList.add('translate-y-4', 'opacity-0');
-        setTimeout(() => toast.remove(), 300);
-      }, 3200);
-    }
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-cyan-400">Agustus 2023 – Agustus 2025</div>
+          <h3 class="text-lg font-bold text-white">2. Cook (Koki) — Sushi Tei</h3>
+          <ul class="list-disc list-inside text-sm text-slate-300 space-y-1">
+            <li>Menyiapkan dan mengolah hidangan sesuai standar kualitas, kebersihan, dan kecepatan penyajian restoran.</li>
+            <li>Terbiasa bekerja dalam tim dengan ritme kerja tinggi (fast-paced), menjaga ketelitian detail, serta konsisten memenuhi target operasional selama masa kontrak 2 tahun.</li>
+          </ul>
+        </div>
 
-    // 1. Custom Asset Upload & LocalStorage Persistence for Profile & Project Images
-    const assetUploadMap = [
-      { inputId: 'upload-photo-input', key: 'profile', label: 'Foto profil' },
-      { inputId: 'upload-bisbol-raw', key: 'bisbol_raw', label: 'Bisbol Raw' },
-      { inputId: 'upload-bisbol-jadi', key: 'bisbol_jadi', label: 'Bisbol Jadi' },
-      { inputId: 'upload-model-raw', key: 'model_full_raw', label: 'Model Full Body (Raw)' },
-      { inputId: 'upload-model-half', key: 'model_half_client', label: 'Model Half Body (Client)' },
-      { inputId: 'upload-batsol-comp', key: 'batsol_composite', label: 'Stick Batsol Composite' },
-      { inputId: 'upload-batsol-1', key: 'batsol_1', label: 'Stick Batsol Aset 1' },
-      { inputId: 'upload-batsol-2', key: 'batsol_2', label: 'Stick Batsol Aset 2' }
-    ];
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-cyan-400">2022 – 2023 (± 1 Tahun)</div>
+          <h3 class="text-lg font-bold text-white">3. Banquet Staff (Part-Time) — Hotel Raffles Jakarta</h3>
+          <ul class="list-disc list-inside text-sm text-slate-300 space-y-1">
+            <li>Mendukung operasional penyiapan dan pelayanan acara berskala hotel bintang lima sesuai standar hospitality profesional.</li>
+            <li>Melatih ketahanan kerja di bawah tekanan, manajemen waktu, komunikasi tim, dan perhatian tinggi terhadap kerapian tampilan.</li>
+          </ul>
+        </div>
 
-    // Load saved custom images if available in localStorage
-    assetUploadMap.forEach(({ key }) => {
-      try {
-        const saved = localStorage.getItem('rifqi_asset_' + key);
-        if (saved) {
-          document.querySelectorAll(`img[data-asset-key="${key}"]`).forEach(img => {
-            img.src = saved;
-          });
-        }
-      } catch (e) {
-        // Ignore storage restrictions
-      }
-    });
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-cyan-400">2022 (± 3–6 Bulan)</div>
+          <h3 class="text-lg font-bold text-white">4. Freelance Photographer, Videographer &amp; Editor</h3>
+          <ul class="list-disc list-inside text-sm text-slate-300 space-y-1">
+            <li>Menangani pengambilan gambar (foto dan video) sesuai kebutuhan klien lepas.</li>
+            <li>Melakukan penyuntingan video (video editing) serta membuat desain kolase foto untuk hasil akhir yang siap publikasi.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-    // Attach upload listeners
-    assetUploadMap.forEach(({ inputId, key, label }) => {
-      const inputEl = document.getElementById(inputId);
-      if (!inputEl) return;
-      inputEl.addEventListener('change', (event) => {
-        const file = event.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function (e) {
-          const dataUrl = e.target.result;
-          document.querySelectorAll(`img[data-asset-key="${key}"]`).forEach(img => {
-            img.src = dataUrl;
-          });
-          try {
-            localStorage.setItem('rifqi_asset_' + key, dataUrl);
-          } catch (err) {
-            // Storage quota fallback
-          }
-          showToast(`${label} berhasil diperbarui!`);
-        };
-        reader.readAsDataURL(file);
-      });
-    });
+    <!-- Showcase Proyek -->
+    <section id="proyek" class="space-y-6">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">Showcase Proyek &amp; Proses Kerja</h2>
+        <p class="text-sm text-slate-400 mt-1">Perbandingan file raw dan hasil akhir beserta tahapan teknis pengerjaan.</p>
+      </div>
 
-    // 2. Project Category Filter
-    const projectFilterBtns = document.querySelectorAll('.project-filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
-
-    projectFilterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        projectFilterBtns.forEach(b => {
-          b.classList.remove('bg-sky-500', 'text-white', 'shadow-lg', 'shadow-sky-500/20');
-          b.classList.add('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
-        });
-        btn.classList.remove('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
-        btn.classList.add('bg-sky-500', 'text-white', 'shadow-lg', 'shadow-sky-500/20');
-
-        const filter = btn.getAttribute('data-project-filter');
-        projectCards.forEach(card => {
-          const cat = card.getAttribute('data-project-cat');
-          if (filter === 'all' || cat === filter) {
-            card.classList.remove('hidden');
-            card.classList.add('flex');
-          } else {
-            card.classList.add('hidden');
-            card.classList.remove('flex');
-          }
-        });
-      });
-    });
-
-    // 3. Project Detail Modal Data & Handlers
-    const modal = document.getElementById('project-modal');
-    const modalBadge = document.getElementById('modal-badge');
-    const modalTitle = document.getElementById('modal-title');
-    const modalGallery = document.getElementById('modal-gallery');
-    const modalDesc = document.getElementById('modal-desc');
-
-    function getCurrentAssetSrc(key, fallback) {
-      const el = document.querySelector(`img[data-asset-key="${key}"]`);
-      return (el && el.src) ? el.src : fallback;
-    }
-
-    const projectDetails = {
-      baseball: {
-        badge: 'Project 01 • Pen Tool & Shadow',
-        title: 'Bola Bisbol — Raw vs Hasil Jadi',
-        desc: 'Pada proyek bola bisbol ini, gambar raw menunjukkan foto asli dan gambar hasil jadi menunjukkan hasil proses. Saya melakukan clipping out menggunakan Pen Tool agar tepi objek rapi serta membuat shadow original yang natural sehingga hasil akhirnya tampak bersih dan menyatu.',
-        items: () => [
-          { label: 'Bisbol Raw (Foto Asli)', src: getCurrentAssetSrc('bisbol_raw', 'Bisbol Raw.jpg') },
-          { label: 'Bisbol Jadi (Hasil Proses)', src: getCurrentAssetSrc('bisbol_jadi', 'Bisbol jadi.jpg') }
-        ]
-      },
-      model: {
-        badge: 'Project 02 • Retouching & Color Correction',
-        title: 'Model — Full Body (Raw) vs Half Body (Hasil Client)',
-        desc: 'Gambar full body menunjukkan foto raw dan gambar half body menunjukkan hasil sesuai yang diminta client. Saya melakukan resizing, clipping out menggunakan various tools, retouching pada model, serta color correction pada area kulit yang tampak tidak sama agar warna/tone kulit menjadi rata dan seragam.',
-        items: () => [
-          { label: 'Full Body (Foto Raw)', src: getCurrentAssetSrc('model_full_raw', '437010658A_TSD_FULL BODY_jpg_5.jpg') },
-          { label: 'Half Body (Hasil Client)', src: getCurrentAssetSrc('model_half_client', '437010658A_TSD_FULL BODY_jpg_5 copy.jpg') }
-        ]
-      },
-      batsol: {
-        badge: 'Project 03 • PNG Raw → Clipping → Composite',
-        title: 'Stick Batsol / Baseball Bat — Compositing',
-        desc: 'Pada gambar stick batsol / baseball ini, saya melakukan resizing satu per satu dari file raw berbentuk PNG, melakukan clipping out, lalu menggabungkannya (composite) sehingga setiap bagian dan detail produk tampil rapi serta proporsional.',
-        items: () => [
-          { label: 'Composite Layout (BATSOL0013_1 copy (1).jpg)', src: getCurrentAssetSrc('batsol_composite', 'BATSOL0013_1 copy (1).jpg') },
-          { label: 'Aset 1 (BATSOL0013_1.jpg) & Aset 2 (BATSOL0013_2.jpg)', src: getCurrentAssetSrc('batsol_1', 'BATSOL0013_1.jpg') }
-        ]
-      },
-      youtube: {
-        badge: 'Project 04 • Content Management, Video & Audio',
-        title: 'Manajemen Konten, Video Editor & Audio Mastering (@arifheight9120)',
-        desc: 'Pada kanal https://www.youtube.com/@arifheight9120/videos, saya berperan sebagai manajemen konten serta editor video pada kanal tersebut, dan melakukan mixing serta mastering audio khusus pada video selain YouTube Shorts.',
-        items: () => []
-      }
-    };
-
-    document.querySelectorAll('[data-open-modal]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const key = btn.getAttribute('data-open-modal');
-        const info = projectDetails[key];
-        if (!info) return;
-
-        modalBadge.textContent = info.badge;
-        modalTitle.textContent = info.title;
-        modalDesc.textContent = info.desc;
-
-        const imgs = info.items();
-        if (imgs.length > 0) {
-          modalGallery.classList.remove('hidden');
-          modalGallery.innerHTML = imgs.map(item => `
-            <div class="rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 p-3 space-y-2">
-              <div class="text-xs font-mono text-slate-300 font-semibold">${item.label}</div>
-              <div class="rounded-xl overflow-hidden bg-checker flex items-center justify-center max-h-80">
-                <img src="${item.src}" alt="${item.label}" class="max-h-80 w-full object-contain" />
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Proyek 1: Bola Bisbol -->
+        <article class="glass-card rounded-3xl p-6 space-y-4">
+          <h3 class="text-xl font-bold text-white">1. Bola Bisbol (Raw vs Hasil Jadi)</h3>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="space-y-1.5">
+              <div class="aspect-square rounded-xl overflow-hidden bg-slate-900 border border-white/10">
+                <img src="Bisbol%20Raw.jpg" alt="Bisbol Raw - Foto Asli" class="w-full h-full object-cover" />
               </div>
+              <p class="text-xs text-slate-400 text-center">Bisbol Raw (Foto Asli)</p>
             </div>
-          `).join('');
-        } else {
-          modalGallery.classList.add('hidden');
-          modalGallery.innerHTML = '';
-        }
+            <div class="space-y-1.5">
+              <div class="aspect-square rounded-xl overflow-hidden bg-slate-900 border border-cyan-400/30">
+                <img src="Bisbol%20jadi.jpg" alt="Bisbol Jadi - Hasil Proses" class="w-full h-full object-cover" />
+              </div>
+              <p class="text-xs text-cyan-300 text-center">Bisbol Jadi (Hasil Proses)</p>
+            </div>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            <strong>Bisbol Raw</strong> menunjukkan foto asli dan <strong>Bisbol Jadi</strong> menunjukkan hasil dari proses. Di sini saya melakukan <strong>clipping out menggunakan Pen Tool</strong> dan <strong>membuat shadow original</strong> agar hasil akhirnya tampak bersih dan natural.
+          </p>
+        </article>
 
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      });
-    });
+        <!-- Proyek 2: Model Full Body vs Half Body -->
+        <article class="glass-card rounded-3xl p-6 space-y-4">
+          <h3 class="text-xl font-bold text-white">2. Model (Full Body Raw vs Half Body Client)</h3>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="space-y-1.5">
+              <div class="aspect-[3/4] rounded-xl overflow-hidden bg-slate-900 border border-white/10">
+                <img src="437010658A_TSD_FULL%20BODY_jpg_5.jpg" alt="Model Full Body Raw" class="w-full h-full object-cover object-top" />
+              </div>
+              <p class="text-xs text-slate-400 text-center">Full Body (Raw)</p>
+            </div>
+            <div class="space-y-1.5">
+              <div class="aspect-[3/4] rounded-xl overflow-hidden bg-slate-900 border border-cyan-400/30">
+                <img src="437010658A_TSD_FULL%20BODY_jpg_5%20copy.jpg" alt="Model Half Body Hasil Client" class="w-full h-full object-cover object-top" />
+              </div>
+              <p class="text-xs text-cyan-300 text-center">Half Body (Hasil Client)</p>
+            </div>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Gambar model yang <strong>full body</strong> menunjukkan <strong>raw</strong> dan yang <strong>half body</strong> menunjukkan <strong>hasil dari yang client mau</strong>. Foto tersebut di-<strong>resizing</strong>, dilakukan <strong>clipping out menggunakan various tool</strong>, dilakukan <strong>retouching</strong> pada model, serta dilakukan <strong>color correction</strong> pada area kulit yang tidak tampak sama menjadi sama warna/tone kulitnya.
+          </p>
+        </article>
 
-    function closeModal() {
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
+        <!-- Proyek 3: Stick Batsol / Baseball Bat -->
+        <article class="glass-card rounded-3xl p-6 space-y-4">
+          <h3 class="text-xl font-bold text-white">3. Stick Batsol / Baseball Bat</h3>
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="space-y-1">
+              <div class="aspect-square rounded-xl overflow-hidden bg-slate-900 border border-white/10 flex items-center justify-center p-2">
+                <img src="BATSOL0013_1.jpg" alt="Stick Batsol Raw 1" class="max-h-full max-w-full object-contain" />
+              </div>
+              <p class="text-[11px] text-slate-400 text-center">Raw PNG 1</p>
+            </div>
+            <div class="space-y-1">
+              <div class="aspect-square rounded-xl overflow-hidden bg-slate-900 border border-white/10 flex items-center justify-center p-2">
+                <img src="BATSOL0013_2.jpg" alt="Stick Batsol Raw 2" class="max-h-full max-w-full object-contain" />
+              </div>
+              <p class="text-[11px] text-slate-400 text-center">Raw PNG 2</p>
+            </div>
+            <div class="space-y-1">
+              <div class="aspect-square rounded-xl overflow-hidden bg-slate-900 border border-cyan-400/30 flex items-center justify-center p-2">
+                <img src="BATSOL0013_1%20copy%20(1).jpg" alt="Stick Batsol Composite" class="max-h-full max-w-full object-contain" />
+              </div>
+              <p class="text-[11px] text-cyan-300 text-center">Hasil Composite</p>
+            </div>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Menunjukkan <strong>stick batsol atau baseball</strong>, di mana saya melakukan <strong>resizing satu per satu</strong> dari raw yang berbentuk <strong>PNG</strong>, di-<strong>clipping out</strong>, setelah itu di-<strong>composite</strong>.
+          </p>
+        </article>
 
-    document.getElementById('close-modal-btn').addEventListener('click', closeModal);
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
-    });
+        <!-- Proyek 4: Kanal YouTube -->
+        <article class="glass-card rounded-3xl p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <h3 class="text-xl font-bold text-white">4. Manajemen Konten, Video Editing &amp; Audio Mastering</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Pada kanal YouTube <a href="https://www.youtube.com/@arifheight9120/videos" target="_blank" rel="noopener noreferrer" class="text-cyan-400 underline hover:text-cyan-300">youtube.com/@arifheight9120/videos</a>, saya menjadi <strong>manajemen konten</strong> serta <strong>editor dari video tersebut</strong>, sekaligus melakukan <strong>mixing dan mastering</strong> pada video selain YouTube Shorts.
+            </p>
+          </div>
+          <div class="pt-2">
+            <a href="https://www.youtube.com/@arifheight9120/videos" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-400/30 text-red-200 text-sm font-semibold transition">
+              Buka Kanal YouTube (@arifheight9120) →
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
 
-    // 4. Print / Save CV Button
-    document.getElementById('print-cv-btn').addEventListener('click', () => {
-      window.print();
-    });
-
-    // 5. Copy Contact Info to Clipboard
-    document.querySelectorAll('.copy-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const textToCopy = btn.getAttribute('data-copy');
-        const tempInput = document.createElement('input');
-        tempInput.value = textToCopy;
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        try {
-          document.execCommand('copy');
-          showToast(`Berhasil menyalin: ${textToCopy}`);
-        } catch (err) {
-          showToast('Gagal menyalin teks.');
-        }
-        document.body.removeChild(tempInput);
-      });
-    });
-
-    // 6. Interactive Tool Category Filter
-    const toolFilterBtns = document.querySelectorAll('.tool-filter-btn');
-    const toolItems = document.querySelectorAll('.tool-item');
-
-    toolFilterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        toolFilterBtns.forEach(b => {
-          b.classList.remove('bg-sky-500', 'text-white');
-          b.classList.add('bg-slate-800', 'text-slate-300');
-        });
-        btn.classList.add('bg-sky-500', 'text-white');
-        btn.classList.remove('bg-slate-800', 'text-slate-300');
-
-        const filter = btn.getAttribute('data-tool-filter');
-        toolItems.forEach(item => {
-          const cats = item.getAttribute('data-tool-cat');
-          if (filter === 'all' || cats.includes(filter)) {
-            item.classList.remove('hidden');
-            item.classList.add('flex');
-          } else {
-            item.classList.add('hidden');
-            item.classList.remove('flex');
-          }
-        });
-      });
-    });
-
-    // 7. Recruitment Quick Message Form (WhatsApp / Email Dispatch)
-    let selectedChannel = 'whatsapp';
-    document.querySelectorAll('#recruitment-form button[type="submit"]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        selectedChannel = btn.getAttribute('data-channel');
-      });
-    });
-
-    document.getElementById('recruitment-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const recruiter = document.getElementById('recruiter-name').value.trim();
-      const position = document.getElementById('job-position').value.trim();
-      const message = document.getElementById('recruiter-message').value.trim();
-
-      if (!recruiter || !position || !message) {
-        showToast('Mohon lengkapi semua kolom pesan terlebih dahulu.');
-        return;
-      }
-
-      const formattedText = `Halo Muhammad Rifqi Nurussyahban,\n\nSaya ${recruiter}, tertarik untuk membahas peluang kerja pada posisi *${position}*.\n\nDetail:\n${message}\n\nTerima kasih.`;
-
-      if (selectedChannel === 'whatsapp') {
-        const waUrl = `https://wa.me/6289531470026?text=${encodeURIComponent(formattedText)}`;
-        window.open(waUrl, '_blank', 'noopener,noreferrer');
-        showToast('Membuka WhatsApp dengan pesan siap kirim...');
-      } else {
-        const subject = `Peluang Kerja: ${position} - ${recruiter}`;
-        const mailUrl = `mailto:embotkiki@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(formattedText)}`;
-        window.location.href = mailUrl;
-        showToast('Membuka aplikasi Email Anda...');
-      }
-    });
-
-    // 8. Sticky Navbar, Mobile Menu & Scroll Reveal
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 20) {
-        navbar.classList.add('bg-[#090d16]/85', 'glass-panel', 'border-slate-800/80', 'shadow-lg');
-      } else {
-        navbar.classList.remove('bg-[#090d16]/85', 'glass-panel', 'border-slate-800/80', 'shadow-lg');
-      }
-    });
-
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const iconOpen = document.getElementById('menu-icon-open');
-    const iconClose = document.getElementById('menu-icon-close');
-
-    mobileMenuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-      iconOpen.classList.toggle('hidden');
-      iconClose.classList.toggle('hidden');
-    });
-
-    document.querySelectorAll('.mobile-nav-link').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-        iconOpen.classList.remove('hidden');
-        iconClose.classList.add('hidden');
-      });
-    });
-
-    document.getElementById('back-to-top').addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('active');
-        }
-      });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-  </script>
+    <!-- Kontak -->
+    <footer id="kontak" class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <h2 class="text-xl font-bold text-white">Muhammad Rifqi Nurussyahban</h2>
+        <p class="text-sm text-slate-300">Depok, Jawa Barat, Indonesia • Email: embotkikI@gmail.com • WhatsApp: 089531470026</p>
+      </div>
+      <div class="flex flex-wrap gap-3 no-print">
+        <a href="https://wa.me/6289531470026" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-semibold transition">
+          Chat WhatsApp
+        </a>
+        <a href="mailto:embotkikI@gmail.com" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-sm font-semibold transition">
+          Kirim Email
+        </a>
+      </div>
+    </footer>
+  </main>
 </body>
 </html>
