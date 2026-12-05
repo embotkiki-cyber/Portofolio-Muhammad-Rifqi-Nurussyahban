@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Rifqi Nurussyahban — Portofolio & CV</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #090d16;
+      color: #f8fafc;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .glass-card {
+      background: rgba(17, 24, 39, 0.72);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; color: #0f172a; }
+      .glass-card {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        color: #0f172a;
+        backdrop-filter: none;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none no-print">
+    <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[760px] h-[420px] rounded-full bg-cyan-500/15 blur-[130px]"></div>
+    <div class="absolute top-1/2 right-0 w-[420px] h-[420px] rounded-full bg-indigo-500/15 blur-[130px]"></div>
+  </div>
+
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#090d16]/85 backdrop-blur-md no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="font-display font-bold text-base sm:text-lg tracking-tight text-white">
+        MRN<span class="text-cyan-400">.</span>Portfolio
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-300">
+        <a href="#tentang" class="hover:text-cyan-400 transition">Tentang Saya</a>
+        <a href="#keahlian" class="hover:text-cyan-400 transition">Keahlian & Tools</a>
+        <a href="#pengalaman" class="hover:text-cyan-400 transition">Pengalaman</a>
+        <a href="#proyek" class="hover:text-cyan-400 transition">Proyek</a>
+        <a href="#kontak" class="hover:text-cyan-400 transition">Kontak</a>
+      </nav>
+      <div class="flex items-center gap-2.5">
+        <button onclick="window.print()" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition cursor-pointer">
+          Cetak / Simpan PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-14">
+    <!-- Hero Section -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/25 text-cyan-300 text-xs sm:text-sm font-medium">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Photo Editor di Pippline • Open to Work
+        </div>
+
+        <div class="space-y-2">
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+            Muhammad Rifqi Nurussyahban
+          </h1>
+          <p class="text-base sm:text-lg font-semibold text-cyan-300">
+            Photo Editor | Freelance Photographer | Graphic Designer
+          </p>
+        </div>
+
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          Seorang kreator visual yang berfokus pada pengolahan foto, fotografi, dan desain identitas merek. Saat ini berkarier sebagai Photo Editor di Pippline, dengan pengalaman lapangan sebagai fotografer lepas, perancang logo untuk UMKM, serta pengelola operasional kanal YouTube. Memiliki rekam jejak kerja berstandar tinggi dan cepat beradaptasi di industri hospitality (Hotel Raffles Jakarta &amp; Sushi Tei), menjadikan saya terbiasa bekerja detail, tepat waktu, dan komunikatif dalam setiap proyek kreatif.
+        </p>
+
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-slate-200">Photographer (Freelance)</span>
+          <span class="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-slate-200">Graphic Design</span>
+          <span class="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-slate-200">Audio Mastering</span>
+          <span class="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-slate-200">Photo Editor</span>
+          <span class="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-slate-200">Video Editor</span>
+          <span class="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-slate-200">Cook</span>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-1 no-print">
+          <a href="https://wa.me/6289531470026" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition">
+            WhatsApp: 089531470026
+          </a>
+          <a href="mailto:embotkikI@gmail.com" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm transition">
+            Email: embotkikI@gmail.com
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 pt-2">
+          <div class="glass-card rounded-2xl p-4">
+            <div class="text-xl sm:text-2xl font-extrabold text-cyan-400">10+</div>
+            <div class="text-xs text-slate-300 mt-0.5">Project Selesai</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4">
+            <div class="text-xl sm:text-2xl font-extrabold text-cyan-400">3 Tahun</div>
+            <div class="text-xs text-slate-300 mt-0.5">Pengalaman Praktis</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4">
+            <div class="text-xl sm:text-2xl font-extrabold text-cyan-400">4</div>
+            <div class="text-xs text-slate-300 mt-0.5">Serifikasi</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="glass-card rounded-3xl p-4 sm:p-5 shadow-2xl">
+          <div class="relative rounded-2xl overflow-hidden bg-gradient-to-b from-slate-800 to-slate-950 aspect-[3/4] flex items-center justify-center border border-white/10">
+            <img
+              src="profil.png"
+              alt="Foto Profil Muhammad Rifqi Nurussyahban"
+              class="w-full h-full object-cover object-top"
+            />
+          </div>
+          <div class="mt-4 flex items-center justify-between text-xs text-slate-300 px-1">
+            <span>Domisili: Depok, Jawa Barat, Indonesia</span>
+            <span class="text-cyan-400 font-medium">SMK Putra Bangsa Depok</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tentang Saya & Profil Singkat -->
+    <section id="tentang" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-8 glass-card rounded-3xl p-6 sm:p-8 space-y-4">
+        <h2 class="text-2xl font-bold text-white">Tentang Saya</h2>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          Saya adalah lulusan SMK Putra Bangsa jurusan Multimedia dengan ketertarikan besar pada dunia visual—khususnya photo editing, fotografi, dan desain identitas merek. Berawal dari minat mengolah gambar dan visual di bangku sekolah, saat ini saya berkarier sebagai Photo Editor di Pippline, sekaligus memiliki pengalaman terjun langsung sebagai fotografer freelance, perancang logo untuk UMKM, serta pengelola operasional kanal YouTube teman. Di luar bidang kreatif, pengalaman kerja saya di industri hospitality—seperti di Hotel Raffles Jakarta dan Sushi Tei—membentuk saya menjadi pribadi yang teliti, cepat beradaptasi, dan terbiasa menjaga kualitas kerja di bawah tenggat waktu yang padat. Bagi saya, karya visual yang baik bukan sekadar enak dilihat, tapi juga rapi, konsisten, dan mampu menyampaikan pesan dengan tepat.
+        </p>
+      </div>
+
+      <div class="lg:col-span-4 glass-card rounded-3xl p-6 sm:p-8 space-y-4">
+        <h2 class="text-xl font-bold text-white">Profil Singkat</h2>
+        <ul class="space-y-3 text-sm text-slate-300">
+          <li>
+            <span class="block text-xs uppercase tracking-wider text-slate-400">Pendidikan Terakhir</span>
+            <span class="font-semibold text-white">SMK Putra Bangsa Depok (Multimedia)</span>
+          </li>
+          <li>
+            <span class="block text-xs uppercase tracking-wider text-slate-400">Domisili</span>
+            <span class="font-semibold text-white">Depok, Jawa Barat, Indonesia</span>
+          </li>
+          <li>
+            <span class="block text-xs uppercase tracking-wider text-slate-400">Status Karier</span>
+            <span class="font-semibold text-emerald-300">Open to Work (Fokus Cari Kerja)</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Skills & Tools -->
+    <section id="keahlian" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-4">
+        <h2 class="text-2xl font-bold text-white">Skills</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 font-medium text-slate-100">
+            Photo Editing &amp; Retouching
+          </div>
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 font-medium text-slate-100">
+            Photography
+          </div>
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 font-medium text-slate-100">
+            Brand &amp; Logo Design
+          </div>
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 font-medium text-slate-100">
+            Content &amp; Channel Management
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-4">
+        <h2 class="text-2xl font-bold text-white">Tools</h2>
+        <div class="flex flex-wrap gap-2.5">
+          <span class="px-4 py-2 rounded-xl bg-cyan-500/10 border border-cyan-400/25 text-cyan-200 text-sm font-medium">Adobe Photoshop</span>
+          <span class="px-4 py-2 rounded-xl bg-cyan-500/10 border border-cyan-400/25 text-cyan-200 text-sm font-medium">Adobe Illustrator</span>
+          <span class="px-4 py-2 rounded-xl bg-cyan-500/10 border border-cyan-400/25 text-cyan-200 text-sm font-medium">Adobe Premiere Pro</span>
+          <span class="px-4 py-2 rounded-xl bg-cyan-500/10 border border-cyan-400/25 text-cyan-200 text-sm font-medium">CapCut</span>
+          <span class="px-4 py-2 rounded-xl bg-cyan-500/10 border border-cyan-400/25 text-cyan-200 text-sm font-medium">Canva</span>
+          <span class="px-4 py-2 rounded-xl bg-cyan-500/10 border border-cyan-400/25 text-cyan-200 text-sm font-medium">VS Code</span>
+          <span class="px-4 py-2 rounded-xl bg-cyan-500/10 border border-cyan-400/25 text-cyan-200 text-sm font-medium">Adobe Lightroom</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pengalaman Kerja -->
+    <section id="pengalaman" class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+      <h2 class="text-2xl font-bold text-white">Pengalaman Kerja</h2>
+
+      <div class="space-y-6 border-l border-cyan-400/30 pl-5 sm:pl-7">
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-cyan-400">Februari 2026 – Sekarang</div>
+          <h3 class="text-lg font-bold text-white">1. Photo Editor — Pippline</h3>
+          <ul class="list-disc list-inside text-sm text-slate-300 space-y-1">
+            <li>Bertanggung jawab melakukan penyuntingan dan pengolahan foto sesuai standar kualitas dan alur produksi perusahaan.</li>
+            <li>Menjaga konsistensi visual, detail, dan ketepatan waktu penyelesaian aset foto dalam setiap proyek.</li>
+          </ul>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-cyan-400">Agustus 2023 – Agustus 2025</div>
+          <h3 class="text-lg font-bold text-white">2. Cook (Koki) — Sushi Tei</h3>
+          <ul class="list-disc list-inside text-sm text-slate-300 space-y-1">
+            <li>Menyiapkan dan mengolah hidangan sesuai standar kualitas, kebersihan, dan kecepatan penyajian restoran.</li>
+            <li>Terbiasa bekerja dalam tim dengan ritme kerja tinggi (fast-paced), menjaga ketelitian detail, serta konsisten memenuhi target operasional selama masa kontrak 2 tahun.</li>
+          </ul>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-cyan-400">2022 – 2023 (± 1 Tahun)</div>
+          <h3 class="text-lg font-bold text-white">3. Banquet Staff (Part-Time) — Hotel Raffles Jakarta</h3>
+          <ul class="list-disc list-inside text-sm text-slate-300 space-y-1">
+            <li>Mendukung operasional penyiapan dan pelayanan acara berskala hotel bintang lima sesuai standar hospitality profesional.</li>
+            <li>Melatih ketahanan kerja di bawah tekanan, manajemen waktu, komunikasi tim, dan perhatian tinggi terhadap kerapian tampilan.</li>
+          </ul>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-cyan-400">2022 (± 3–6 Bulan)</div>
+          <h3 class="text-lg font-bold text-white">4. Freelance Photographer, Videographer &amp; Editor</h3>
+          <ul class="list-disc list-inside text-sm text-slate-300 space-y-1">
+            <li>Menangani pengambilan gambar (foto dan video) sesuai kebutuhan klien lepas.</li>
+            <li>Melakukan penyuntingan video (video editing) serta membuat desain kolase foto untuk hasil akhir yang siap publikasi.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Showcase Proyek -->
+    <section id="proyek" class="space-y-6">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">Showcase Proyek &amp; Proses Kerja</h2>
+        <p class="text-sm text-slate-400 mt-1">Perbandingan file raw dan hasil akhir beserta tahapan teknis pengerjaan.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="glass-card rounded-3xl p-6 space-y-4">
+          <h3 class="text-xl font-bold text-white">1. Bola Bisbol (Raw vs Hasil Jadi)</h3>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="space-y-1.5">
+              <div class="aspect-square rounded-xl overflow-hidden bg-slate-900 border border-white/10">
+                <img src="Bisbol%20Raw.png" alt="Bisbol Raw - Foto Asli" class="w-full h-full object-cover" />
+              </div>
+              <p class="text-xs text-slate-400 text-center">Bisbol Raw (Foto Asli)</p>
+            </div>
+            <div class="space-y-1.5">
+              <div class="aspect-square rounded-xl overflow-hidden bg-slate-900 border border-cyan-400/30">
+                <img src="Bisbol%20jadi.jpg" alt="Bisbol Jadi - Hasil Proses" class="w-full h-full object-cover" />
+              </div>
+              <p class="text-xs text-cyan-300 text-center">Bisbol Jadi (Hasil Proses)</p>
+            </div>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            <strong>Bisbol Raw</strong> menunjukkan foto asli dan <strong>Bisbol Jadi</strong> menunjukkan hasil dari proses. Di sini saya melakukan <strong>clipping out menggunakan Pen Tool</strong> dan <strong>membuat shadow original</strong> agar hasil akhirnya tampak bersih dan natural.
+          </p>
+        </article>
+
+        <article class="glass-card rounded-3xl p-6 space-y-4">
+          <h3 class="text-xl font-bold text-white">2. Model (Full Body Raw vs Half Body Client)</h3>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="space-y-1.5">
+              <div class="aspect-[3/4] rounded-xl overflow-hidden bg-slate-900 border border-white/10">
+                <img src="437010658A_TSD_FULL%20BODY_jpg_5.jpg" alt="Model Full Body Raw" class="w-full h-full object-cover object-top" />
+              </div>
+              <p class="text-xs text-slate-400 text-center">Full Body (Raw)</p>
+            </div>
+            <div class="space-y-1.5">
+              <div class="aspect-[3/4] rounded-xl overflow-hidden bg-slate-900 border border-cyan-400/30">
+                <img src="437010658A_TSD_FULL%20BODY_jpg_5%20copy.jpg" alt="Model Half Body Hasil Client" class="w-full h-full object-cover object-top" />
+              </div>
+              <p class="text-xs text-cyan-300 text-center">Half Body (Hasil Client)</p>
+            </div>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Gambar model yang <strong>full body</strong> menunjukkan <strong>raw</strong> dan yang <strong>half body</strong> menunjukkan <strong>hasil dari yang client mau</strong>. Foto tersebut di-<strong>resizing</strong>, dilakukan <strong>clipping out menggunakan various tool</strong>, dilakukan <strong>retouching</strong> pada model, serta dilakukan <strong>color correction</strong> pada area kulit yang tidak tampak sama menjadi sama warna/tone kulitnya.
+          </p>
+        </article>
+
+        <article class="glass-card rounded-3xl p-6 space-y-4">
+          <h3 class="text-xl font-bold text-white">3. Stick Batsol / Baseball Bat</h3>
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="space-y-1">
+              <div class="aspect-square rounded-xl overflow-hidden bg-slate-900 border border-white/10 flex items-center justify-center p-2">
+                <img src="BATSOL0013_1.png" alt="Stick Batsol Raw 1" class="max-h-full max-w-full object-contain" />
+              </div>
+              <p class="text-[11px] text-slate-400 text-center">Raw PNG 1</p>
+            </div>
+            <div class="space-y-1">
+              <div class="aspect-square rounded-xl overflow-hidden bg-slate-900 border border-white/10 flex items-center justify-center p-2">
+                <img src="BATSOL0013_2.png" alt="Stick Batsol Raw 2" class="max-h-full max-w-full object-contain" />
+              </div>
+              <p class="text-[11px] text-slate-400 text-center">Raw PNG 2</p>
+            </div>
+            <div class="space-y-1">
+              <div class="aspect-square rounded-xl overflow-hidden bg-slate-900 border border-cyan-400/30 flex items-center justify-center p-2">
+                <img src="BATSOL0013_1%20copy%20(1).jpg" alt="Stick Batsol Composite" class="max-h-full max-w-full object-contain" />
+              </div>
+              <p class="text-[11px] text-cyan-300 text-center">Hasil Composite</p>
+            </div>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Menunjukkan <strong>stick batsol atau baseball</strong>, di mana saya melakukan <strong>resizing satu per satu</strong> dari raw yang berbentuk <strong>PNG</strong>, di-<strong>clipping out</strong>, setelah itu di-<strong>composite</strong>.
+          </p>
+        </article>
+
+        <article class="glass-card rounded-3xl p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <h3 class="text-xl font-bold text-white">4. Manajemen Konten, Video Editing &amp; Audio Mastering</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Pada kanal YouTube <a href="https://www.youtube.com/@arifheight9120/videos" target="_blank" rel="noopener noreferrer" class="text-cyan-400 underline hover:text-cyan-300">youtube.com/@arifheight9120/videos</a>, saya menjadi <strong>manajemen konten</strong> serta <strong>editor dari video tersebut</strong>, sekaligus melakukan <strong>mixing dan mastering</strong> pada video selain YouTube Shorts.
+            </p>
+          </div>
+          <div class="pt-2">
+            <a href="https://www.youtube.com/@arifheight9120/videos" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-400/30 text-red-200 text-sm font-semibold transition">
+              Buka Kanal YouTube (@arifheight9120) →
+            </a>
+          </div>
+        </article>
+
+        <!-- Proyek 5: Poster Produk & Desain Eksperimental -->
+        <article class="glass-card rounded-3xl p-6 space-y-4">
+          <h3 class="text-xl font-bold text-white">5. Poster Produk &amp; Desain Eksperimental</h3>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="space-y-1.5">
+              <div class="aspect-[3/4] rounded-xl overflow-hidden bg-slate-900 border border-cyan-400/30">
+                <img src="Poster%20copy.jpg" alt="Poster Produk Fashion Its.Ayries" class="w-full h-full object-cover" />
+              </div>
+              <p class="text-xs text-cyan-300 text-center">Poster Katalog Produk</p>
+            </div>
+            <div class="space-y-1.5">
+              <div class="aspect-[3/4] rounded-xl overflow-hidden bg-slate-900 border border-cyan-400/30">
+                <img src="Untitled-1%20copy.jpg" alt="Desain Poster Eksperimental Takkan Menyerah" class="w-full h-full object-cover" />
+              </div>
+              <p class="text-xs text-cyan-300 text-center">Poster Grafis &amp; Tipografi</p>
+            </div>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Kombinasi <strong>layout poster katalog produk</strong> (<em>Poster copy.jpg</em>) dengan compositing dan tata letak editorial serta <strong>desain poster grafis eksperimental</strong> (<em>Untitled-1 copy.jpg</em>) dengan eksplorasi warna, efek gerak/blur, dan tipografi[cite: 9, 10].
+          </p>
+        </article>
+
+        <!-- Proyek 6: Desain Logo & Identitas Merek -->
+        <article class="glass-card rounded-3xl p-6 space-y-4">
+          <h3 class="text-xl font-bold text-white">6. Desain Logo &amp; Identitas Merek</h3>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="space-y-1.5">
+              <div class="aspect-square rounded-xl overflow-hidden bg-white border border-cyan-400/30 flex items-center justify-center p-3">
+                <img src="logosay.jpg" alt="Logo SAYUR Get Fresh Vegetable" class="max-h-full max-w-full object-contain" />
+              </div>
+              <p class="text-xs text-cyan-300 text-center">Logo SAYUR</p>
+            </div>
+            <div class="space-y-1.5">
+              <div class="aspect-square rounded-xl overflow-hidden bg-[#c8c0b8] border border-cyan-400/30 flex items-center justify-center p-3">
+                <img src="3.jpg" alt="Logo LENGBAT Lenteng Agung" class="max-h-full max-w-full object-contain" />
+              </div>
+              <p class="text-xs text-cyan-300 text-center">Logo LENGBAT</p>
+            </div>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Perancangan identitas visual dan logo untuk kebutuhan usaha/komunitas, meliputi logo <strong>SAYUR</strong> (<em>logosay.jpg</em>) dengan elemen daun segar dan tipografi tegas, serta emblem <strong>LENGBAT</strong> (<em>3.jpg</em>) dengan ilustrasi elang dan pita identitas[cite: 11, 12].
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Kontak -->
+    <footer id="kontak" class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <h2 class="text-xl font-bold text-white">Muhammad Rifqi Nurussyahban</h2>
+        <p class="text-sm text-slate-300">Depok, Jawa Barat, Indonesia • Email: embotkikI@gmail.com • WhatsApp: 089531470026</p>
+      </div>
+      <div class="flex flex-wrap gap-3 no-print">
+        <a href="https://wa.me/6289531470026" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-semibold transition">
+          Chat WhatsApp
+        </a>
+        <a href="mailto:embotkikI@gmail.com" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-sm font-semibold transition">
+          Kirim Email
+        </a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
